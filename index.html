@@ -11,11 +11,6 @@
   <style>
     :root {
       color-scheme: light dark;
-      --bg-dark: #022f2d;
-      --bg-mid: #054c46;
-      --accent-gold: #5b502d;
-      --text-gold: #fff0a4;
-      --text-cream: #fff1e6;
     }
 
     * {
@@ -25,242 +20,134 @@
       forced-color-adjust: none;
     }
 
-    html, body {
-      height: 100%;
+    html {
+      background-color: #022f2d !important;
+    }
+
+    body {
       font-family: 'Montserrat', sans-serif;
       background-color: #022f2d !important;
       color: #fff1e6 !important;
-      overflow: hidden;
-      -webkit-tap-highlight-color: transparent;
+      overflow-x: hidden;
+      min-height: 100dvh;
     }
 
-    .topbar {
-      position: fixed;
-      top: 12px;
-      left: 12px;
-      right: 12px;
-      z-index: 40;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      pointer-events: none;
-    }
-
-    .pill {
-      pointer-events: auto;
-      background-color: rgba(2, 47, 45, 0.94) !important;
-      border: 1px solid #fff0a4 !important;
-      color: #fff0a4 !important;
-      border-radius: 999px;
-      padding: 7px 14px;
-      font-size: 0.78rem;
-      font-weight: 700;
-      backdrop-filter: blur(6px);
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4);
-    }
-
-    .stage {
+    /* Fixed zoomed viewport: hides lower parts until the inner poster glides down */
+    .viewport-mask {
       position: relative;
       width: 100%;
+      max-width: 540px;
       height: 100dvh;
+      margin: 0 auto;
       overflow: hidden;
       background-color: #022f2d !important;
     }
 
-    .scene {
-      position: absolute;
-      inset: 0;
-      background-image: url('./acceptance-bg.jpg');
-      background-repeat: no-repeat;
-      background-size: cover;
+    .poster-track {
+      position: relative;
+      width: 100%;
+      will-change: transform;
+      transform: translate3d(0, 0, 0);
+    }
+
+    .poster-img {
+      display: block;
+      width: 100%;
+      height: auto;
+      /* Slight baked-in zoom so the poster fills the mobile frame cleanly */
+      transform: scale(1.08);
+      transform-origin: 50% 0%;
       mix-blend-mode: normal !important;
       filter: none !important;
-      opacity: 0;
-      transform: scale(1.06);
-      transition: opacity 0.85s ease, transform 1.1s cubic-bezier(0.22, 1, 0.36, 1);
-      pointer-events: none;
-    }
-
-    .scene.active {
-      opacity: 1;
-      transform: scale(1);
-      pointer-events: auto;
-    }
-
-    .scene-top {
-      background-position: 50% 4%;
-      background-size: 135% auto;
-    }
-
-    .scene-mid {
-      background-position: 50% 52%;
-      background-size: 145% auto;
-    }
-
-    .scene-bot {
-      background-position: 50% 96%;
-      background-size: 135% auto;
-    }
-
-    @media (min-width: 768px) {
-      .scene-top, .scene-mid, .scene-bot {
-        background-size: 560px auto;
-      }
-      .scene-top { background-position: 50% 4%; }
-      .scene-mid { background-position: 50% 52%; }
-      .scene-bot { background-position: 50% 96%; }
-    }
-
-    .vignette {
-      position: absolute;
-      inset: 0;
-      background: radial-gradient(circle at center, transparent 55%, rgba(2, 47, 45, 0.55) 100%) !important;
-      pointer-events: none;
+      user-select: none;
     }
 
     .name-chip {
       position: fixed;
-      top: 58px;
+      top: 14px;
       left: 50%;
       transform: translateX(-50%);
-      z-index: 45;
-      background-color: #5b502d !important;
+      z-index: 40;
+      background-color: rgba(91, 80, 45, 0.95) !important;
       border: 1px solid #fff0a4 !important;
       color: #fff0a4 !important;
       padding: 5px 14px;
       border-radius: 999px;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 700;
+      white-space: nowrap;
       display: none;
-      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45);
     }
 
-    .controls {
+    .glide-toggle {
       position: fixed;
-      bottom: 18px;
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 50;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      background-color: rgba(2, 47, 45, 0.95) !important;
-      border: 1px solid #fff0a4 !important;
-      padding: 8px 12px;
-      border-radius: 999px;
-      backdrop-filter: blur(8px);
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
-    }
-
-    .nav-btn {
+      bottom: 14px;
+      right: 14px;
+      z-index: 45;
       font-family: inherit;
-      border: 1px solid #fff0a4 !important;
-      background-color: #5b502d !important;
-      color: #fff0a4 !important;
+      font-size: 0.74rem;
       font-weight: 700;
-      font-size: 0.8rem;
-      padding: 8px 16px;
-      border-radius: 999px;
-      cursor: pointer;
-    }
-
-    .nav-btn:disabled {
-      opacity: 0.45;
-      cursor: default;
-    }
-
-    .dots {
-      display: flex;
-      gap: 6px;
-      padding: 0 4px;
-    }
-
-    .dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background-color: rgba(255, 241, 230, 0.4) !important;
-      border: none;
-      cursor: pointer;
-    }
-
-    .dot.active {
-      background-color: #fff0a4 !important;
-      transform: scale(1.25);
-    }
-
-    .final-actions {
-      position: fixed;
-      bottom: 74px;
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 48;
-      display: none;
-      gap: 10px;
-      flex-wrap: wrap;
-      justify-content: center;
-      width: min(92vw, 460px);
-    }
-
-    .final-actions.show {
-      display: flex;
-    }
-
-    .social-btn {
-      flex: 1 1 170px;
-      text-align: center;
-      text-decoration: none;
-      padding: 12px 16px;
-      border-radius: 12px;
-      font-weight: 800;
-      font-size: 0.84rem;
-      border: 1px solid #fff0a4 !important;
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
-    }
-
-    .social-discord {
-      background-color: #5b502d !important;
       color: #fff0a4 !important;
+      background-color: rgba(2, 47, 45, 0.92) !important;
+      border: 1px solid #fff0a4 !important;
+      border-radius: 999px;
+      padding: 7px 12px;
+      cursor: pointer;
     }
 
-    .social-fb {
-      background-color: #054c46 !important;
-      color: #fff1e6 !important;
+    /* Click zones aligned over Discord & Facebook buttons inside the poster */
+    .cta-zone {
+      position: absolute;
+      bottom: 5.2%;
+      left: 14%;
+      right: 14%;
+      height: 4.8%;
+      z-index: 20;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
     }
 
-    .social-btn.disabled { opacity: 0.6; pointer-events: none; }
+    .cta-btn {
+      display: block;
+      width: 100%;
+      height: 100%;
+      border-radius: 10px;
+      text-decoration: none;
+      background: transparent;
+      border: 1px solid transparent;
+    }
+
+    .cta-btn.ready {
+      cursor: pointer;
+    }
+
+    .cta-btn.ready:hover {
+      background: rgba(255, 240, 164, 0.16) !important;
+      border-color: rgba(255, 240, 164, 0.75) !important;
+    }
   </style>
 </head>
 <body>
-  <header class="topbar">
-    <div class="pill" id="chapterLabel">Act 1 / 3 · Welcome</div>
-    <button type="button" class="pill" id="jumpEndBtn" style="cursor:pointer;">Links →</button>
-  </header>
-
   <div class="name-chip" id="nameChip"></div>
+  <button type="button" class="glide-toggle" id="glideToggle">Pause</button>
 
-  <main class="stage" id="stage">
-    <section class="scene scene-top active" data-title="Act 1 / 3 · Welcome"></section>
-    <section class="scene scene-mid" data-title="Act 2 / 3 · The Journey"></section>
-    <section class="scene scene-bot" data-title="Act 3 / 3 · First Steps"></section>
-    <div class="vignette"></div>
-  </main>
+  <main class="viewport-mask" id="viewportMask">
+    <div class="poster-track" id="posterTrack">
+      <img
+        src="./acceptance-bg.jpg"
+        alt="CIS Season XI Acceptance"
+        class="poster-img"
+        id="posterImg"
+      />
 
-  <div class="final-actions" id="finalActions">
-    <a id="discordBtn" class="social-btn social-discord disabled" target="_blank" rel="noopener noreferrer">Join Discord Server</a>
-    <a id="fbBtn" class="social-btn social-fb disabled" target="_blank" rel="noopener noreferrer">Join Facebook Group</a>
-  </div>
-
-  <nav class="controls" aria-label="Chapter navigation">
-    <button type="button" class="nav-btn" id="prevBtn" disabled>← Back</button>
-    <div class="dots" id="dots">
-      <button type="button" class="dot active" data-idx="0" aria-label="Act 1"></button>
-      <button type="button" class="dot" data-idx="1" aria-label="Act 2"></button>
-      <button type="button" class="dot" data-idx="2" aria-label="Act 3"></button>
+      <div class="cta-zone">
+        <a id="discordLink" class="cta-btn" target="_blank" rel="noopener noreferrer" aria-label="Join Discord Server"></a>
+        <a id="facebookLink" class="cta-btn" target="_blank" rel="noopener noreferrer" aria-label="Join Facebook Group"></a>
+      </div>
     </div>
-    <button type="button" class="nav-btn" id="nextBtn">Next →</button>
-  </nav>
+  </main>
 
   <script>
     const params = new URLSearchParams(window.location.search);
@@ -275,57 +162,97 @@
       chip.style.display = 'block';
     }
 
-    const discordBtn = document.getElementById('discordBtn');
-    const fbBtn = document.getElementById('fbBtn');
+    const discordEl = document.getElementById('discordLink');
+    const facebookEl = document.getElementById('facebookLink');
 
     if (isValidUrl(discord)) {
-      discordBtn.href = discord;
-      discordBtn.classList.remove('disabled');
+      discordEl.href = discord;
+      discordEl.classList.add('ready');
     } else {
-      discordBtn.textContent = 'Discord (From n8n)';
+      discordEl.addEventListener('click', (e) => {
+        e.preventDefault();
+        alert('Discord link is missing in URL (?discord=...).');
+      });
     }
 
     if (isValidUrl(fb)) {
-      fbBtn.href = fb;
-      fbBtn.classList.remove('disabled');
+      facebookEl.href = fb;
+      facebookEl.classList.add('ready');
     } else {
-      fbBtn.textContent = 'Facebook (From n8n)';
+      facebookEl.addEventListener('click', (e) => {
+        e.preventDefault();
+        alert('Facebook link is missing in URL (?fb=...).');
+      });
     }
 
-    const scenes = [...document.querySelectorAll('.scene')];
-    const dots = [...document.querySelectorAll('.dot')];
-    const prevBtn = document.getElementById('prevBtn');
-    const nextBtn = document.getElementById('nextBtn');
-    const jumpEndBtn = document.getElementById('jumpEndBtn');
-    const chapterLabel = document.getElementById('chapterLabel');
-    const finalActions = document.getElementById('finalActions');
+    const mask = document.getElementById('viewportMask');
+    const track = document.getElementById('posterTrack');
+    const toggleBtn = document.getElementById('glideToggle');
 
-    let current = 0;
+    let currentOffset = 0;
+    let isGliding = true;
+    let rafId = null;
+    const glideSpeed = 0.65; // Calm automatic descent
 
-    function goTo(index) {
-      current = Math.max(0, Math.min(scenes.length - 1, index));
-      scenes.forEach((s, i) => s.classList.toggle('active', i === current));
-      dots.forEach((d, i) => d.classList.toggle('active', i === current));
-      chapterLabel.textContent = scenes[current].dataset.title;
-      prevBtn.disabled = current === 0;
-      nextBtn.disabled = current === scenes.length - 1;
-      finalActions.classList.toggle('show', current === scenes.length - 1);
+    function getMaxOffset() {
+      return Math.max(0, track.scrollHeight - mask.clientHeight);
     }
 
-    prevBtn.addEventListener('click', () => goTo(current - 1));
-    nextBtn.addEventListener('click', () => goTo(current + 1));
-    jumpEndBtn.addEventListener('click', () => goTo(scenes.length - 1));
-    dots.forEach((d) => d.addEventListener('click', () => goTo(Number(d.dataset.idx))));
+    function applyOffset(val) {
+      const maxOff = getMaxOffset();
+      currentOffset = Math.max(0, Math.min(maxOff, val));
+      track.style.transform = `translate3d(0, ${-currentOffset}px, 0)`;
+    }
 
-    let touchStartY = 0;
-    document.getElementById('stage').addEventListener('touchstart', (e) => {
-      touchStartY = e.touches[0].clientY;
+    function setGliding(state) {
+      isGliding = state;
+      toggleBtn.textContent = state ? 'Pause' : 'Glide';
+      if (state) {
+        rafId = requestAnimationFrame(tick);
+      } else if (rafId) {
+        cancelAnimationFrame(rafId);
+      }
+    }
+
+    function tick() {
+      if (!isGliding) return;
+      const maxOff = getMaxOffset();
+      if (currentOffset < maxOff - 1) {
+        applyOffset(currentOffset + glideSpeed);
+        rafId = requestAnimationFrame(tick);
+      } else {
+        setGliding(false);
+      }
+    }
+
+    toggleBtn.addEventListener('click', () => setGliding(!isGliding));
+
+    // Allow manual touch/wheel scrolling while keeping the masked frame
+    let lastY = null;
+    mask.addEventListener('touchstart', (e) => {
+      setGliding(false);
+      lastY = e.touches[0].clientY;
     }, { passive: true });
 
-    document.getElementById('stage').addEventListener('touchend', (e) => {
-      const diff = touchStartY - e.changedTouches[0].clientY;
-      if (Math.abs(diff) > 50) goTo(current + (diff > 0 ? 1 : -1));
+    mask.addEventListener('touchmove', (e) => {
+      if (lastY === null) return;
+      const y = e.touches[0].clientY;
+      const delta = lastY - y;
+      lastY = y;
+      applyOffset(currentOffset + delta * 1.15);
     }, { passive: true });
+
+    mask.addEventListener('wheel', (e) => {
+      setGliding(false);
+      applyOffset(currentOffset + e.deltaY * 0.9);
+    }, { passive: true });
+
+    window.addEventListener('load', () => {
+      applyOffset(0);
+      setTimeout(() => {
+        if (isGliding) rafId = requestAnimationFrame(tick);
+      }, 1100);
+    });
   </script>
 </body>
 </html>
