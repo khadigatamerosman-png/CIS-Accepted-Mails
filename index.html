@@ -5,68 +5,20 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="color-scheme" content="light dark" />
   <title>Welcome to CIS | Acceptance</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
-    :root {
-      color-scheme: light dark;
-    }
-
-    * {
-      box-sizing: border-box;
+    :root { color-scheme: light dark; }
+    * { box-sizing: border-box; forced-color-adjust: none; }
+    html, body {
       margin: 0;
       padding: 0;
-      forced-color-adjust: none;
-    }
-
-    html {
-      scroll-behavior: smooth;
-      background-color: #022f2d !important;
-    }
-
-    body {
       font-family: 'Montserrat', sans-serif;
       background-color: #022f2d !important;
       color: #fff1e6 !important;
       overflow-x: hidden;
     }
-
-    /* Quick jump button to go straight to the links section */
-    .jump-btn {
-      position: fixed;
-      top: 12px;
-      right: 12px;
-      z-index: 40;
-      font-family: inherit;
-      font-size: 0.76rem;
-      font-weight: 700;
-      text-decoration: none;
-      color: #fff0a4 !important;
-      background-color: rgba(2, 47, 45, 0.92) !important;
-      border: 1px solid #fff0a4 !important;
-      border-radius: 999px;
-      padding: 7px 13px;
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4);
-      backdrop-filter: blur(6px);
-    }
-
-    .sheet {
-      width: 100%;
-      max-width: 560px;
-      margin: 0 auto;
-      background-color: #022f2d !important;
-      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.45);
-    }
-
-    .part {
-      position: relative;
-      width: 100%;
-      line-height: 0;
-      background-color: #022f2d !important;
-    }
-
-    .part img {
+    .poster-img {
       display: block;
       width: 100%;
       height: auto;
@@ -74,112 +26,73 @@
       filter: none !important;
       user-select: none;
     }
-
-    /* Seamless edge blend so the 3 parts read as one poster */
-    .part-top::after,
-    .part-mid::after {
+    .part-wrap { position: relative; line-height: 0; background-color: #022f2d !important; }
+    .part-mid, .part-bot { margin-top: -14px; }
+    .part-top::after, .part-mid::after {
       content: "";
       position: absolute;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      height: 28px;
-      background: linear-gradient(to bottom, transparent, rgba(2, 47, 45, 0.55)) !important;
+      left: 0; right: 0; bottom: 0;
+      height: 32px;
+      background: linear-gradient(to bottom, transparent, #022f2d) !important;
       pointer-events: none;
     }
-
-    .part-mid img,
-    .part-bot img {
-      opacity: 0;
-      transform: translateY(14px);
-      transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .part.visible img {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
     .name-chip {
-      position: absolute;
-      top: 76%;
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 10;
-      line-height: 1.2;
+      position: fixed; top: 12px; left: 12px; z-index: 40;
       background-color: rgba(91, 80, 45, 0.95) !important;
       border: 1px solid #fff0a4 !important;
       color: #fff0a4 !important;
-      padding: 5px 14px;
-      border-radius: 999px;
-      font-size: clamp(0.72rem, 2.2vw, 0.86rem);
-      font-weight: 700;
-      white-space: nowrap;
-      display: none;
-      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45);
+      padding: 6px 13px; border-radius: 999px;
+      font-size: 0.76rem; font-weight: 700; display: none;
     }
-
-    /* Anchor target right above the buttons inside part3-bot.jpg */
-    .links-anchor {
-      position: absolute;
-      bottom: 36%;
-      left: 0;
-      width: 1px;
-      height: 1px;
-      pointer-events: none;
+    .jump-btn {
+      position: fixed; top: 12px; right: 12px; z-index: 40;
+      font-size: 0.76rem; font-weight: 700; text-decoration: none;
+      color: #fff0a4 !important;
+      background-color: rgba(2, 47, 45, 0.92) !important;
+      border: 1px solid #fff0a4 !important;
+      border-radius: 999px; padding: 7px 13px;
     }
-
-    /* Click zones mapped directly over Discord & Facebook buttons inside part3-bot.jpg */
+    .glide-btn {
+      position: fixed; bottom: 14px; right: 14px; z-index: 40;
+      font-size: 0.75rem; font-weight: 700;
+      color: #fff0a4 !important;
+      background-color: rgba(2, 47, 45, 0.94) !important;
+      border: 1px solid #fff0a4 !important;
+      border-radius: 999px; padding: 7px 13px; cursor: pointer;
+    }
+    .links-anchor { position: absolute; bottom: 36%; left: 0; width: 1px; height: 1px; pointer-events: none; }
     .cta-zone {
-      position: absolute;
-      bottom: 16.5%;
-      left: 22.5%;
-      right: 22.5%;
-      height: 13.5%;
-      z-index: 15;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
+      position: absolute; bottom: 16.5%; left: 22.5%; right: 22.5%; height: 13.5%;
+      z-index: 15; display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
     }
-
-    .cta-btn {
-      display: block;
-      width: 100%;
-      height: 100%;
-      border-radius: 8px;
-      border: 1px solid transparent;
-      text-decoration: none;
-      background: transparent;
-      cursor: pointer;
-    }
-
-    .cta-btn:hover {
-      background: rgba(255, 240, 164, 0.16) !important;
-      border-color: rgba(255, 240, 164, 0.75) !important;
-    }
+    .cta-btn { display: block; width: 100%; height: 100%; border-radius: 8px; border: 1px solid transparent; text-decoration: none; }
+    .cta-btn:hover { background: rgba(255, 240, 164, 0.16) !important; border-color: rgba(255, 240, 164, 0.75) !important; }
   </style>
 </head>
 <body>
+  <div class="name-chip" id="nameChip"></div>
   <a href="#links-anchor" class="jump-btn" id="jumpBtn">Jump to Links ↓</a>
+  <button type="button" class="glide-btn" id="glideBtn">Pause</button>
 
-  <main class="sheet">
-    <section class="part part-top visible">
-      <img src="./part1-top.jpg" alt="CIS Season XI Welcome" />
-      <div class="name-chip" id="nameChip"></div>
-    </section>
-
-    <section class="part part-mid" data-reveal>
-      <img src="./part2-mid.jpg" alt="Your Journey Begins Here" />
-    </section>
-
-    <section class="part part-bot" data-reveal>
-      <img src="./part3-bot.jpg" alt="First Steps and Community Links" />
-      <span id="links-anchor" class="links-anchor"></span>
-      <div class="cta-zone">
-        <a id="discordLink" class="cta-btn" target="_blank" rel="noopener noreferrer" aria-label="Join Discord Server"></a>
-        <a id="facebookLink" class="cta-btn" target="_blank" rel="noopener noreferrer" aria-label="Join Facebook Group"></a>
+  <main class="container-fluid p-0">
+    <div class="row g-0 justify-content-center">
+      <div class="col-12">
+        <section class="part-wrap part-top">
+          <img src="./part1-top.jpg" alt="CIS Season XI Welcome" class="img-fluid poster-img" />
+        </section>
+        <section class="part-wrap part-mid">
+          <img src="./part2-mid.jpg" alt="Your Journey Begins Here" class="img-fluid poster-img" />
+        </section>
+        <section class="part-wrap part-bot">
+          <img src="./part3-bot.jpg" alt="First Steps and Community Links" class="img-fluid poster-img" />
+          <span id="links-anchor" class="links-anchor"></span>
+          <div class="cta-zone">
+            <a id="discordLink" class="cta-btn" target="_blank" rel="noopener noreferrer" aria-label="Join Discord Server"></a>
+            <a id="facebookLink" class="cta-btn" target="_blank" rel="noopener noreferrer" aria-label="Join Facebook Group"></a>
+          </div>
+        </section>
       </div>
-    </section>
+    </div>
   </main>
 
   <script>
@@ -189,55 +102,41 @@
     const fb = (params.get('fb') || params.get('facebook') || '').trim();
     const isValidUrl = (u) => /^https?:\/\/\S+/i.test(u);
 
-    // Optional fallback links if URL params are empty
-    const FALLBACK_DISCORD = '';
-    const FALLBACK_FB = '';
-
     if (name) {
       const chip = document.getElementById('nameChip');
       chip.textContent = `Welcome, ${name}`;
       chip.style.display = 'block';
     }
 
-    const discordUrl = isValidUrl(discord) ? discord : FALLBACK_DISCORD;
-    const fbUrl = isValidUrl(fb) ? fb : FALLBACK_FB;
-
     const discordEl = document.getElementById('discordLink');
     const fbEl = document.getElementById('facebookLink');
 
-    if (discordUrl) {
-      discordEl.href = discordUrl;
-    } else {
-      discordEl.addEventListener('click', (e) => {
-        e.preventDefault();
-        alert('Discord link is missing (?discord=...).');
-      });
+    if (isValidUrl(discord)) discordEl.href = discord;
+    else discordEl.addEventListener('click', (e) => { e.preventDefault(); alert('Discord link is missing (?discord=...).'); });
+
+    if (isValidUrl(fb)) fbEl.href = fb;
+    else fbEl.addEventListener('click', (e) => { e.preventDefault(); alert('Facebook link is missing (?fb=...).'); });
+
+    let gliding = true, rafId = null;
+    const glideBtn = document.getElementById('glideBtn');
+    const updateBtn = () => { glideBtn.textContent = gliding ? 'Pause' : 'Auto-Scroll'; };
+    const stopGlide = () => { gliding = false; updateBtn(); if (rafId) cancelAnimationFrame(rafId); };
+    const startGlide = () => { gliding = true; updateBtn(); rafId = requestAnimationFrame(step); };
+
+    function step() {
+      if (!gliding) return;
+      const maxY = document.documentElement.scrollHeight - window.innerHeight;
+      if (window.scrollY < maxY - 1) { window.scrollBy(0, 0.65); rafId = requestAnimationFrame(step); }
+      else stopGlide();
     }
 
-    if (fbUrl) {
-      fbEl.href = fbUrl;
-    } else {
-      fbEl.addEventListener('click', (e) => {
-        e.preventDefault();
-        alert('Facebook link is missing (?fb=...).');
-      });
-    }
-
-    // Ensure part3-bot is revealed immediately when jumping straight to links
-    document.getElementById('jumpBtn').addEventListener('click', () => {
-      document.querySelector('.part-mid').classList.add('visible');
-      document.querySelector('.part-bot').classList.add('visible');
+    glideBtn.addEventListener('click', () => (gliding ? stopGlide() : startGlide()));
+    document.getElementById('jumpBtn').addEventListener('click', (e) => {
+      e.preventDefault(); stopGlide();
+      document.getElementById('links-anchor').scrollIntoView({ behavior: 'smooth', block: 'center' });
     });
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) entry.target.classList.add('visible');
-        });
-      },
-      { threshold: 0.12 }
-    );
-    document.querySelectorAll('[data-reveal]').forEach((el) => observer.observe(el));
+    ['wheel', 'touchstart'].forEach((ev) => window.addEventListener(ev, stopGlide, { passive: true }));
+    window.addEventListener('load', () => { updateBtn(); setTimeout(() => { if (gliding) rafId = requestAnimationFrame(step); }, 1500); });
   </script>
 </body>
 </html>
