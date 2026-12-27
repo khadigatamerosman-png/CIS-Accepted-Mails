@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Welcome to CIS | Acceptance</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-dark: #022f2d;
+      --bg-mid: #054c46;
+      --accent-gold: #5b502d;
+      --text-gold: #fff0a4;
+      --text-cream: #fff1e6;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background-color: var(--bg-dark);
+      color: var(--text-cream);
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    .topbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 50;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 18px;
+      background: rgba(2, 47, 45, 0.85);
+      border-bottom: 1px solid rgba(255, 240, 164, 0.22);
+      backdrop-filter: blur(6px);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 800;
+      font-size: 0.92rem;
+      color: var(--text-gold);
+    }
+
+    .season-tag {
+      font-size: 0.72rem;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(91, 80, 45, 0.8);
+      border: 1px solid rgba(255, 240, 164, 0.35);
+      color: var(--text-gold);
+    }
+
+    .skip-link {
+      text-decoration: none;
+      color: var(--text-gold);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 8px;
+      background: var(--accent-gold);
+      border: 1px solid rgba(255, 240, 164, 0.35);
+    }
+
+    .poster-wrap {
+      position: relative;
+      width: 100%;
+      max-width: 640px;
+      margin: 52px auto 0;
+    }
+
+    .poster-img {
+      display: block;
+      width: 100%;
+      height: auto;
+      user-select: none;
+    }
+
+    #gliding-plane {
+      position: fixed;
+      left: 50%;
+      top: 16vh;
+      width: 74px;
+      height: 74px;
+      z-index: 30;
+      pointer-events: none;
+      transform: translate3d(-50%, 0, 0) rotate(0deg);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease;
+      filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.55));
+    }
+
+    .name-ribbon {
+      position: absolute;
+      top: 25.5%;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 15;
+      padding: 4px 14px;
+      border-radius: 999px;
+      background: rgba(2, 47, 45, 0.86);
+      border: 1px solid rgba(255, 240, 164, 0.55);
+      color: var(--text-gold);
+      font-size: clamp(0.7rem, 2vw, 0.86rem);
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      white-space: nowrap;
+      display: none;
+    }
+
+    .cta-hit-zone {
+      position: absolute;
+      bottom: 5.3%;
+      left: 14%;
+      right: 14%;
+      height: 4.5%;
+      z-index: 25;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .cta-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      border-radius: 10px;
+      background: rgba(2, 47, 45, 0.01);
+      color: transparent;
+      border: 1px solid transparent;
+      transition: background 0.25s ease, border-color 0.25s ease, transform 0.2s ease;
+    }
+
+    .cta-btn.ready {
+      cursor: pointer;
+    }
+
+    .cta-btn.ready:hover {
+      background: rgba(255, 240, 164, 0.14);
+      border-color: rgba(255, 240, 164, 0.65);
+      transform: translateY(-2px);
+    }
+
+    .fallback-dock {
+      max-width: 640px;
+      margin: 14px auto 36px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: rgba(2, 47, 45, 0.92);
+      border: 1px solid rgba(255, 240, 164, 0.35);
+      text-align: center;
+      font-size: 0.84rem;
+      color: var(--text-cream);
+    }
+
+    .fallback-dock.hidden { display: none; }
+
+    .fallback-actions {
+      margin-top: 10px;
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .fallback-btn {
+      text-decoration: none;
+      padding: 9px 16px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.82rem;
+      border: 1px solid var(--text-gold);
+    }
+
+    .fb-discord { background: var(--accent-gold); color: var(--text-gold); }
+    .fb-facebook { background: var(--bg-mid); color: var(--text-cream); }
+    .fb-disabled { opacity: 0.55; pointer-events: none; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span>CIS</span>
+      <span class="season-tag">Season XI</span>
+    </div>
+    <a href="#bottomDock" class="skip-link">Links ↓</a>
+  </header>
+
+  <div id="gliding-plane" aria-hidden="true">
+    <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+      <ellipse cx="50" cy="54" rx="43" ry="11" fill="#054c46" stroke="#fff0a4" stroke-width="2.6"/>
+      <ellipse cx="50" cy="84" rx="19" ry="5.5" fill="#5b502d" stroke="#fff0a4" stroke-width="2"/>
+      <path d="M50 10 C59 10 62 32 60 66 L54 88 L46 88 L40 66 C38 32 41 10 50 10 Z" fill="#5b502d" stroke="#fff0a4" stroke-width="2.3"/>
+      <ellipse cx="50" cy="40" rx="6" ry="10" fill="#022f2d" stroke="#fff1e6" stroke-width="1.5"/>
+      <line x1="34" y1="8" x2="66" y2="8" stroke="#fff0a4" stroke-width="3.5" stroke-linecap="round"/>
+      <circle cx="50" cy="8" r="4" fill="#fff1e6"/>
+    </svg>
+  </div>
+
+  <main class="poster-wrap" id="posterWrap">
+    <img
+      src="./acceptance-bg.jpg"
+      alt="CIS Season XI Acceptance Journey"
+      class="poster-img"
+    />
+
+    <div class="name-ribbon" id="nameRibbon"></div>
+
+    <div class="cta-hit-zone" id="bottomDock">
+      <a id="imgDiscordLink" class="cta-btn" target="_blank" rel="noopener noreferrer" aria-label="Join Discord Server">Discord</a>
+      <a id="imgFacebookLink" class="cta-btn" target="_blank" rel="noopener noreferrer" aria-label="Join Facebook Group">Facebook</a>
+    </div>
+  </main>
+
+  <section class="fallback-dock" id="fallbackDock">
+    <div id="fallbackText">Dynamic links status: waiting for URL parameters (?name=...&discord=...&fb=...)</div>
+    <div class="fallback-actions">
+      <a id="fbDiscordBtn" class="fallback-btn fb-discord fb-disabled" target="_blank" rel="noopener noreferrer">Discord (From Sheet)</a>
+      <a id="fbFacebookBtn" class="fallback-btn fb-facebook fb-disabled" target="_blank" rel="noopener noreferrer">Facebook (From Sheet)</a>
+    </div>
+  </section>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const name = (params.get('name') || '').trim();
+    const discord = (params.get('discord') || '').trim();
+    const fb = (params.get('fb') || params.get('facebook') || '').trim();
+    const isValidUrl = (u) => /^https?:\/\/\S+/i.test(u);
+
+    if (name) {
+      const ribbon = document.getElementById('nameRibbon');
+      ribbon.textContent = `Welcome, ${name}`;
+      ribbon.style.display = 'block';
+    }
+
+    const imgDiscord = document.getElementById('imgDiscordLink');
+    const imgFacebook = document.getElementById('imgFacebookLink');
+    const fbDiscordBtn = document.getElementById('fbDiscordBtn');
+    const fbFacebookBtn = document.getElementById('fbFacebookBtn');
+    const fallbackDock = document.getElementById('fallbackDock');
+    const fallbackText = document.getElementById('fallbackText');
+
+    let activeCount = 0;
+
+    if (isValidUrl(discord)) {
+      imgDiscord.href = discord;
+      imgDiscord.classList.add('ready');
+      fbDiscordBtn.href = discord;
+      fbDiscordBtn.classList.remove('fb-disabled');
+      fbDiscordBtn.textContent = 'Join Discord Server';
+      activeCount++;
+    }
+
+    if (isValidUrl(fb)) {
+      imgFacebook.href = fb;
+      imgFacebook.classList.add('ready');
+      fbFacebookBtn.href = fb;
+      fbFacebookBtn.classList.remove('fb-disabled');
+      fbFacebookBtn.textContent = 'Join Facebook Group';
+      activeCount++;
+    }
+
+    if (activeCount === 2) {
+      fallbackDock.classList.add('hidden');
+    } else if (name) {
+      fallbackText.textContent = `Candidate: ${name} — missing URL link(s) will activate automatically when passed by n8n.`;
+    }
+
+    const plane = document.getElementById('gliding-plane');
+    let targetX = 0;
+    let targetAngle = 0;
+    let currentX = 0;
+    let currentAngle = 0;
+    let lastScrollY = window.scrollY;
+
+    function computeTargets() {
+      const maxScroll = Math.max(document.documentElement.scrollHeight - window.innerHeight, 1);
+      const progress = Math.min(Math.max(window.scrollY / maxScroll, 0), 1);
+
+      targetX = Math.sin(progress * Math.PI * 3) * 115;
+      const delta = window.scrollY - lastScrollY;
+      lastScrollY = window.scrollY;
+
+      const swayAngle = Math.cos(progress * Math.PI * 3) * 28;
+      const dirAngle = delta >= -1 ? 180 : 0;
+      targetAngle = dirAngle + swayAngle;
+
+      plane.style.opacity = progress > 0.92 ? '0.2' : '0.95';
+    }
+
+    function animatePlane() {
+      currentX += (targetX - currentX) * 0.06;
+      currentAngle += (targetAngle - currentAngle) * 0.08;
+      plane.style.transform = `translate3d(calc(-50% + ${currentX.toFixed(1)}px), 0, 0) rotate(${currentAngle.toFixed(1)}deg)`;
+      requestAnimationFrame(animatePlane);
+    }
+
+    window.addEventListener('scroll', computeTargets, { passive: true });
+    window.addEventListener('resize', computeTargets);
+    computeTargets();
+    animatePlane();
+  </script>
+</body>
+</html>
