@@ -19,6 +19,15 @@
       overflow-x: hidden;
     }
 
+    #confettiCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 50;
+      pointer-events: none;
+    }
+
     .part-wrap {
       position: relative;
       width: 100%;
@@ -27,20 +36,26 @@
       overflow: hidden;
     }
 
-    .part-top, .part-mid, .part-bot {
-      min-height: 0;
-      margin-top: 0;
-    }
+    /* Crop out the outer border on mobile & desktop so inner content fills and scrolls */
+    .part-top { aspect-ratio: 16 / 11; }
+    .part-mid { aspect-ratio: 16 / 12; margin-top: -2px; }
+    .part-bot { aspect-ratio: 16 / 11.5; margin-top: -2px; }
 
     .poster-img {
       display: block;
       width: 100%;
-      height: auto;
-      object-fit: contain;
+      height: 100%;
+      object-fit: cover;
+      transform: scale(1.24);
+      transform-origin: center center;
       mix-blend-mode: normal !important;
       filter: none !important;
       user-select: none;
     }
+
+    .part-top .poster-img { transform: scale(1.26) translateY(2%); }
+    .part-mid .poster-img { transform: scale(1.25); }
+    .part-bot .poster-img { transform: scale(1.26) translateY(-2%); }
 
     .name-chip {
       position: fixed; top: 12px; left: 12px; z-index: 40;
@@ -69,29 +84,29 @@
       border-radius: 999px; padding: 7px 13px; cursor: pointer;
     }
 
-    .links-anchor { position: absolute; bottom: 32%; left: 0; width: 1px; height: 1px; pointer-events: none; }
+    .links-anchor { position: absolute; bottom: 48%; left: 0; width: 1px; height: 1px; pointer-events: none; }
 
-    /* Centered single CTA zone directly over ENTER THE CIS COMMUNITY -> */
+    /* Aligned directly over the drawn ENTER THE CIS COMMUNITY -> button */
     .cta-zone {
       position: absolute;
-      bottom: 18%;
-      left: 30%;
-      right: 30%;
-      height: 9%;
+      top: 53%;
+      left: 31%;
+      width: 38%;
+      height: 18%;
       z-index: 15;
     }
     .cta-btn {
       display: block;
       width: 100%;
       height: 100%;
-      border-radius: 10px;
+      border-radius: 12px;
       border: 1px solid transparent;
       background: transparent;
       cursor: pointer;
     }
     .cta-btn:hover {
       background: rgba(255, 240, 164, 0.14) !important;
-      border-color: rgba(255, 240, 164, 0.7) !important;
+      border-color: rgba(255, 240, 164, 0.75) !important;
     }
 
     .community-backdrop {
@@ -138,6 +153,8 @@
   </style>
 </head>
 <body>
+  <canvas id="confettiCanvas" aria-hidden="true"></canvas>
+
   <div class="name-chip" id="nameChip"></div>
   <a href="#links-anchor" class="jump-btn" id="jumpBtn">Jump to Links ↓</a>
   <button type="button" class="glide-btn" id="glideBtn">Pause</button>
@@ -178,7 +195,6 @@
     const fb = (params.get('fb') || params.get('facebook') || '').trim();
     const isValidUrl = (u) => /^https?:\/\/\S+/i.test(u);
 
-    // Fixed Facebook group link fallback if not passed in query params
     const FALLBACK_DISCORD = '';
     const FALLBACK_FB = '';
 
@@ -208,8 +224,87 @@
     document.getElementById('closeModalBtn').addEventListener('click', () => modal.classList.remove('open'));
     modal.addEventListener('click', (e) => { if (e.target === modal) modal.classList.remove('open'); });
 
+    // Opening celebration burst (confetti)
+    function launchConfetti() {
+      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const canvas = document.getElementById('confettiCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+      const resize = () => {
+        canvas.width = window.innerWidth * dpr;
+        canvas.height = window.innerHeight * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      };
+      resize();
+      window.addEventListener('resize', resize, { passive: true });
+
+      const colors = ['#fff0a4', '#ffd166', '#4ecdc4', '#a8e6cf', '#ffffff'];
+      const count = window.innerWidth < 600 ? 110 : 170;
+      const originX = window.innerWidth * 0.5;
+      const originY = window.innerHeight * 0.28;
+
+      const particles = Array.from({ length: count }, () => {
+        const angle = -Math.PI / 2 + (Math.random() - 0.5) * 1.9;
+        const speed = 5 + Math.random() * 11;
+        return {
+          x: originX + (Math.random() - 0.5) * 60,
+          y: originY + (Math.random() - 0.5) * 30,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          w: 6 + Math.random() * 6,
+          h: 3.5 + Math.random() * 4.5,
+          rot: Math.random() * Math.PI * 2,
+          vRot: (Math.random() - 0.5) * 0.25,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          alpha: 1,
+          life: 0,
+          maxLife: 95 + Math.random() * 55
+        };
+      });
+
+      const gravity = 0.24;
+      const drag = 0.985;
+
+      function frame() {
+        ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+        let alive = 0;
+
+        for (const p of particles) {
+          p.life += 1;
+          if (p.life > p.maxLife) continue;
+          alive += 1;
+
+          p.vx *= drag;
+          p.vy = p.vy * drag + gravity;
+          p.x += p.vx;
+          p.y += p.vy;
+          p.rot += p.vRot;
+          p.alpha = Math.max(0, 1 - p.life / p.maxLife);
+
+          ctx.save();
+          ctx.globalAlpha = p.alpha;
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rot);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          ctx.restore();
+        }
+
+        if (alive > 0) {
+          requestAnimationFrame(frame);
+        } else {
+          window.removeEventListener('resize', resize);
+          canvas.remove();
+        }
+      }
+
+      requestAnimationFrame(frame);
+    }
+
     let gliding = true, rafId = null;
-    const glideSpeed = 9.0;
+    const glideSpeed = 13.5;
     const glideBtn = document.getElementById('glideBtn');
     const updateBtn = () => { glideBtn.textContent = gliding ? 'Pause' : 'Auto-Scroll'; };
     const stopGlide = () => { gliding = false; updateBtn(); if (rafId) cancelAnimationFrame(rafId); };
@@ -228,7 +323,11 @@
       document.getElementById('links-anchor').scrollIntoView({ behavior: 'smooth', block: 'center' });
     });
     ['wheel', 'touchstart'].forEach((ev) => window.addEventListener(ev, stopGlide, { passive: true }));
-    window.addEventListener('load', () => { updateBtn(); setTimeout(() => { if (gliding) rafId = requestAnimationFrame(step); }, 700); });
+    window.addEventListener('load', () => {
+      launchConfetti();
+      updateBtn();
+      setTimeout(() => { if (gliding) rafId = requestAnimationFrame(step); }, 600);
+    });
   </script>
 </body>
 </html>
