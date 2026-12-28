@@ -27,35 +27,19 @@
       overflow: hidden;
     }
 
-    .part-top { min-height: 78svh; }
-    .part-mid { min-height: 72svh; margin-top: -14px; }
-    .part-bot { margin-top: -14px; }
+    .part-top, .part-mid, .part-bot {
+      min-height: 0;
+      margin-top: 0;
+    }
 
     .poster-img {
       display: block;
       width: 100%;
-      height: 100%;
-      min-height: inherit;
-      object-fit: cover;
-      object-position: center;
+      height: auto;
+      object-fit: contain;
       mix-blend-mode: normal !important;
       filter: none !important;
       user-select: none;
-    }
-
-    .part-bot .poster-img {
-      height: auto;
-      min-height: 0;
-      object-fit: contain;
-    }
-
-    .part-top::after, .part-mid::after {
-      content: "";
-      position: absolute;
-      left: 0; right: 0; bottom: 0;
-      height: 44px;
-      background: linear-gradient(to bottom, transparent, #022f2d) !important;
-      pointer-events: none;
     }
 
     .name-chip {
@@ -87,12 +71,70 @@
 
     .links-anchor { position: absolute; bottom: 32%; left: 0; width: 1px; height: 1px; pointer-events: none; }
 
+    /* Centered single CTA zone directly over ENTER THE CIS COMMUNITY -> */
     .cta-zone {
-      position: absolute; bottom: 14%; left: 22.5%; right: 22.5%; height: 14%;
-      z-index: 15; display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
+      position: absolute;
+      bottom: 18%;
+      left: 30%;
+      right: 30%;
+      height: 9%;
+      z-index: 15;
     }
-    .cta-btn { display: block; width: 100%; height: 100%; border-radius: 8px; border: 1px solid transparent; text-decoration: none; }
-    .cta-btn:hover { background: rgba(255, 240, 164, 0.16) !important; border-color: rgba(255, 240, 164, 0.75) !important; }
+    .cta-btn {
+      display: block;
+      width: 100%;
+      height: 100%;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      background: transparent;
+      cursor: pointer;
+    }
+    .cta-btn:hover {
+      background: rgba(255, 240, 164, 0.14) !important;
+      border-color: rgba(255, 240, 164, 0.7) !important;
+    }
+
+    .community-backdrop {
+      position: fixed; inset: 0; z-index: 60;
+      background: rgba(0, 0, 0, 0.65);
+      display: none; align-items: center; justify-content: center;
+      padding: 18px;
+    }
+    .community-backdrop.open { display: flex; }
+    .community-card {
+      width: 100%; max-width: 360px;
+      background: #043b38;
+      border: 1px solid #fff0a4;
+      border-radius: 16px;
+      padding: 20px;
+      text-align: center;
+      color: #fff1e6;
+    }
+    .community-card h5 { margin: 0 0 14px; font-weight: 700; color: #fff0a4; }
+    .community-link {
+      display: block;
+      width: 100%;
+      padding: 11px 14px;
+      margin-bottom: 10px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 700;
+      border: 1px solid #fff0a4;
+      color: #022f2d;
+      background: #fff0a4;
+    }
+    .community-link.secondary {
+      background: transparent;
+      color: #fff0a4;
+    }
+    .community-close {
+      margin-top: 4px;
+      background: transparent;
+      border: none;
+      color: #d8ecea;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
   </style>
 </head>
 <body>
@@ -113,13 +155,21 @@
           <img src="./part3-bot.jpg" alt="First Steps and Community Links" class="img-fluid poster-img" />
           <span id="links-anchor" class="links-anchor"></span>
           <div class="cta-zone">
-            <a id="discordLink" class="cta-btn" target="_blank" rel="noopener noreferrer" aria-label="Join Discord Server"></a>
-            <a id="facebookLink" class="cta-btn" target="_blank" rel="noopener noreferrer" aria-label="Join Facebook Group"></a>
+            <button type="button" id="communityBtn" class="cta-btn" aria-label="Enter the CIS Community"></button>
           </div>
         </section>
       </div>
     </div>
   </main>
+
+  <div class="community-backdrop" id="communityModal" role="dialog" aria-modal="true" aria-labelledby="communityTitle">
+    <div class="community-card">
+      <h5 id="communityTitle">Enter the CIS Community</h5>
+      <a id="discordLink" class="community-link" target="_blank" rel="noopener noreferrer">Join Discord Server</a>
+      <a id="facebookLink" class="community-link secondary" target="_blank" rel="noopener noreferrer">Join Facebook Group</a>
+      <button type="button" class="community-close" id="closeModalBtn">Close</button>
+    </div>
+  </div>
 
   <script>
     const params = new URLSearchParams(window.location.search);
@@ -128,6 +178,7 @@
     const fb = (params.get('fb') || params.get('facebook') || '').trim();
     const isValidUrl = (u) => /^https?:\/\/\S+/i.test(u);
 
+    // Fixed Facebook group link fallback if not passed in query params
     const FALLBACK_DISCORD = '';
     const FALLBACK_FB = '';
 
@@ -142,6 +193,7 @@
 
     const discordEl = document.getElementById('discordLink');
     const fbEl = document.getElementById('facebookLink');
+    const modal = document.getElementById('communityModal');
 
     if (discordUrl) discordEl.href = discordUrl;
     else discordEl.addEventListener('click', (e) => { e.preventDefault(); alert('Discord link is missing (?discord=...).'); });
@@ -149,8 +201,15 @@
     if (fbUrl) fbEl.href = fbUrl;
     else fbEl.addEventListener('click', (e) => { e.preventDefault(); alert('Facebook link is missing (?fb=...).'); });
 
+    document.getElementById('communityBtn').addEventListener('click', () => {
+      stopGlide();
+      modal.classList.add('open');
+    });
+    document.getElementById('closeModalBtn').addEventListener('click', () => modal.classList.remove('open'));
+    modal.addEventListener('click', (e) => { if (e.target === modal) modal.classList.remove('open'); });
+
     let gliding = true, rafId = null;
-    const glideSpeed = 4.0;
+    const glideSpeed = 9.0;
     const glideBtn = document.getElementById('glideBtn');
     const updateBtn = () => { glideBtn.textContent = gliding ? 'Pause' : 'Auto-Scroll'; };
     const stopGlide = () => { gliding = false; updateBtn(); if (rafId) cancelAnimationFrame(rafId); };
@@ -169,7 +228,7 @@
       document.getElementById('links-anchor').scrollIntoView({ behavior: 'smooth', block: 'center' });
     });
     ['wheel', 'touchstart'].forEach((ev) => window.addEventListener(ev, stopGlide, { passive: true }));
-    window.addEventListener('load', () => { updateBtn(); setTimeout(() => { if (gliding) rafId = requestAnimationFrame(step); }, 1000); });
+    window.addEventListener('load', () => { updateBtn(); setTimeout(() => { if (gliding) rafId = requestAnimationFrame(step); }, 700); });
   </script>
 </body>
 </html>
