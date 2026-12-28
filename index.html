@@ -28,7 +28,6 @@
       pointer-events: none;
     }
 
-    /* Clean Bootstrap column framing on desktop without stretching */
     .poster-col {
       width: 100%;
     }
@@ -43,17 +42,49 @@
       width: 100%;
       line-height: 0;
       background-color: #022f2d !important;
+      overflow: hidden;
     }
+
+    /* Seamless vertical seam blending so the 3 parts read as one tall poster */
+    .part-wrap::before,
+    .part-wrap::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 36px;
+      pointer-events: none;
+      z-index: 5;
+    }
+    .part-wrap::before {
+      top: 0;
+      background: linear-gradient(to bottom, #022f2d, rgba(2, 47, 45, 0));
+    }
+    .part-wrap::after {
+      bottom: 0;
+      background: linear-gradient(to top, #022f2d, rgba(2, 47, 45, 0));
+    }
+    .part-top::before { display: none; }
+    .part-bot::after { display: none; }
 
     .poster-img {
       display: block;
       width: 100%;
       height: auto;
-      mix-blend-mode: normal !important;
-      filter: none !important;
       user-select: none;
       -webkit-user-select: none;
       -webkit-touch-callout: none;
+    }
+
+    /* Match part 2 & part 3 color depth/tone to the Welcome image */
+    .part-top .poster-img {
+      filter: contrast(1.03) saturate(0.95) brightness(0.98) !important;
+    }
+    .part-mid .poster-img {
+      filter: brightness(0.76) contrast(1.12) saturate(0.74) hue-rotate(-6deg) !important;
+    }
+    .part-bot .poster-img {
+      filter: brightness(0.74) contrast(1.14) saturate(0.72) hue-rotate(-6deg) !important;
     }
 
     .name-chip {
@@ -159,7 +190,6 @@
     const fb = (params.get('fb') || params.get('facebook') || '').trim();
     const isValidUrl = (u) => /^https?:\/\/\S+/i.test(u);
 
-    // Optional fixed Facebook group fallback if omitted in the sheet/URL
     const FALLBACK_DISCORD = '';
     const FALLBACK_FB = '';
 
