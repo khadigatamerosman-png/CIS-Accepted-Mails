@@ -104,13 +104,13 @@
     <div class="row g-0 justify-content-center">
       <div class="col-12">
         <section class="part-wrap part-top">
-          <img src="./1000218110.jpg" alt="CIS Season XI Welcome" class="img-fluid poster-img" />
+          <img src="./part1-top.jpg" alt="CIS Season XI Welcome" class="img-fluid poster-img" />
         </section>
         <section class="part-wrap part-mid">
-          <img src="./1000218111.jpg" alt="Your Journey Begins Here" class="img-fluid poster-img" />
+          <img src="./part2-mid.jpg" alt="Your Journey Begins Here" class="img-fluid poster-img" />
         </section>
         <section class="part-wrap part-bot">
-          <img src="./1000218112.jpg" alt="First Steps and Community Links" class="img-fluid poster-img" />
+          <img src="./part3-bot.jpg" alt="First Steps and Community Links" class="img-fluid poster-img" />
           <span id="links-anchor" class="links-anchor"></span>
           <div class="cta-zone">
             <a id="discordLink" class="cta-btn" target="_blank" rel="noopener noreferrer" aria-label="Join Discord Server"></a>
@@ -150,7 +150,7 @@
     else fbEl.addEventListener('click', (e) => { e.preventDefault(); alert('Facebook link is missing (?fb=...).'); });
 
     let gliding = true, rafId = null;
-    const glideSpeed = 4.0; // Faster scroll for the 3-part framed stack
+    const glideSpeed = 4.0;
     const glideBtn = document.getElementById('glideBtn');
     const updateBtn = () => { glideBtn.textContent = gliding ? 'Pause' : 'Auto-Scroll'; };
     const stopGlide = () => { gliding = false; updateBtn(); if (rafId) cancelAnimationFrame(rafId); };
