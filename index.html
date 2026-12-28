@@ -30,7 +30,7 @@
 
     .poster-col {
       width: 100%;
-      padding-bottom: 90px;
+      padding-bottom: 48px;
     }
     @media (min-width: 769px) {
       .poster-col {
@@ -46,13 +46,12 @@
       isolation: isolate;
     }
 
-    /* Deeper overlap so seams disappear more naturally */
     .part-mid {
-      margin-top: -38px;
+      margin-top: -10px;
       z-index: 2;
     }
     .part-bot {
-      margin-top: -42px;
+      margin-top: -10px;
       z-index: 3;
     }
 
@@ -65,20 +64,20 @@
       -webkit-touch-callout: none;
     }
 
-    /* Wider, softer feathering across all three segments */
+    /* Gentle edge-only feathering so cards and buttons stay 100% visible */
     .part-top .poster-img {
-      -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 84%, rgba(0,0,0,0) 100%);
-      mask-image: linear-gradient(to bottom, #000 0%, #000 84%, rgba(0,0,0,0) 100%);
+      -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 96%, rgba(0,0,0,0) 100%);
+      mask-image: linear-gradient(to bottom, #000 0%, #000 96%, rgba(0,0,0,0) 100%);
       filter: contrast(1.04) saturate(0.90) brightness(0.92) !important;
     }
     .part-mid .poster-img {
-      -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,0) 0%, #000 15%, #000 84%, rgba(0,0,0,0) 100%);
-      mask-image: linear-gradient(to bottom, rgba(0,0,0,0) 0%, #000 15%, #000 84%, rgba(0,0,0,0) 100%);
+      -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,0) 0%, #000 4%, #000 97%, rgba(0,0,0,0.35) 100%);
+      mask-image: linear-gradient(to bottom, rgba(0,0,0,0) 0%, #000 4%, #000 97%, rgba(0,0,0,0.35) 100%);
       filter: contrast(1.08) saturate(0.78) brightness(0.81) !important;
     }
     .part-bot .poster-img {
-      -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,0) 0%, #000 16%, #000 100%);
-      mask-image: linear-gradient(to bottom, rgba(0,0,0,0) 0%, #000 16%, #000 100%);
+      -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,0) 0%, #000 4%, #000 100%);
+      mask-image: linear-gradient(to bottom, rgba(0,0,0,0) 0%, #000 4%, #000 100%);
       filter: contrast(1.09) saturate(0.76) brightness(0.80) !important;
     }
 
@@ -101,7 +100,7 @@
     }
 
     .glide-btn {
-      position: fixed; bottom: 72px; right: 14px; z-index: 40;
+      position: fixed; bottom: 16px; right: 14px; z-index: 40;
       font-size: 0.73rem; font-weight: 700;
       color: #fff0a4 !important;
       background-color: rgba(2, 47, 45, 0.94) !important;
