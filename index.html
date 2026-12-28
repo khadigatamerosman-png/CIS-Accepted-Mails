@@ -36,24 +36,28 @@
       overflow: hidden;
     }
 
+    /* Taller portrait-like framing closer to the full poster proportions without extra blank padding */
+    .part-top, .part-mid, .part-bot {
+      aspect-ratio: 4 / 5;
+    }
+
+    @media (min-width: 769px) {
+      .part-top, .part-mid, .part-bot {
+        aspect-ratio: 9 / 11;
+      }
+    }
+
     .poster-img {
       display: block;
       width: 100%;
-      height: auto;
-      object-fit: contain;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
       mix-blend-mode: normal !important;
       filter: none !important;
       user-select: none;
       -webkit-user-select: none;
       -webkit-touch-callout: none;
-    }
-
-    /* Subtle horizontal bleed to trim outer frame edges without squashing or clipping text */
-    @media (max-width: 768px) {
-      .poster-img {
-        width: calc(100% + 28px);
-        margin-left: -14px;
-      }
     }
 
     .name-chip {
@@ -86,14 +90,13 @@
 
     .links-anchor { position: absolute; bottom: 26%; left: 0; width: 1px; height: 1px; pointer-events: none; }
 
-    /* Single CTA zone over ENTER THE CIS COMMUNITY -> */
     .cta-zone {
       position: absolute;
-      bottom: 20.5%;
+      bottom: 20%;
       left: 28%;
       right: 28%;
-      height: 7.5%;
-      z-index: 20;
+      height: 11%;
+      z-index: 25;
     }
     .cta-btn {
       display: block;
@@ -220,12 +223,12 @@
     else fbEl.addEventListener('click', (e) => { e.preventDefault(); alert('Facebook link is missing (?fb=...).'); });
 
     const communityBtn = document.getElementById('communityBtn');
-    communityBtn.addEventListener('click', (e) => {
-      e.preventDefault();
-      e.stopPropagation();
+    function openCommunityModal(e) {
+      if (e) { e.preventDefault(); e.stopPropagation(); }
       stopGlide();
       modal.classList.add('open');
-    });
+    }
+    communityBtn.addEventListener('click', openCommunityModal);
     document.getElementById('closeModalBtn').addEventListener('click', () => modal.classList.remove('open'));
     modal.addEventListener('click', (e) => { if (e.target === modal) modal.classList.remove('open'); });
 
@@ -245,7 +248,7 @@
       window.addEventListener('resize', resize, { passive: true });
 
       const colors = ['#fff0a4', '#ffd166', '#4ecdc4', '#a8e6cf', '#ffffff'];
-      const count = window.innerWidth < 600 ? 110 : 170;
+      const count = window.innerWidth < 600 ? 120 : 180;
       const originX = window.innerWidth * 0.5;
       const originY = window.innerHeight * 0.28;
 
@@ -308,7 +311,7 @@
     }
 
     let gliding = true, rafId = null, lastTime = 0;
-    const glideSpeedPxPerSec = 140; // Steady, jitter-free auto-scroll speed
+    const glideSpeedPxPerSec = 140;
     const glideBtn = document.getElementById('glideBtn');
     const updateBtn = () => { glideBtn.textContent = gliding ? 'Pause' : 'Auto-Scroll'; };
     const stopGlide = () => {
