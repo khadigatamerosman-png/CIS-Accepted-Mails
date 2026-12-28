@@ -27,7 +27,6 @@
       overflow: hidden;
     }
 
-    /* Taller framing so the opening reads as its own scene before scrolling */
     .part-top { min-height: 78svh; }
     .part-mid { min-height: 72svh; margin-top: -14px; }
     .part-bot { margin-top: -14px; }
@@ -86,10 +85,10 @@
       border-radius: 999px; padding: 7px 13px; cursor: pointer;
     }
 
-    .links-anchor { position: absolute; bottom: 36%; left: 0; width: 1px; height: 1px; pointer-events: none; }
+    .links-anchor { position: absolute; bottom: 32%; left: 0; width: 1px; height: 1px; pointer-events: none; }
 
     .cta-zone {
-      position: absolute; bottom: 16.5%; left: 22.5%; right: 22.5%; height: 13.5%;
+      position: absolute; bottom: 14%; left: 22.5%; right: 22.5%; height: 14%;
       z-index: 15; display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
     }
     .cta-btn { display: block; width: 100%; height: 100%; border-radius: 8px; border: 1px solid transparent; text-decoration: none; }
@@ -105,13 +104,13 @@
     <div class="row g-0 justify-content-center">
       <div class="col-12">
         <section class="part-wrap part-top">
-          <img src="./part1-top.jpg" alt="CIS Season XI Welcome" class="img-fluid poster-img" />
+          <img src="./1000218110.jpg" alt="CIS Season XI Welcome" class="img-fluid poster-img" />
         </section>
         <section class="part-wrap part-mid">
-          <img src="./part2-mid.jpg" alt="Your Journey Begins Here" class="img-fluid poster-img" />
+          <img src="./1000218111.jpg" alt="Your Journey Begins Here" class="img-fluid poster-img" />
         </section>
         <section class="part-wrap part-bot">
-          <img src="./part3-bot.jpg" alt="First Steps and Community Links" class="img-fluid poster-img" />
+          <img src="./1000218112.jpg" alt="First Steps and Community Links" class="img-fluid poster-img" />
           <span id="links-anchor" class="links-anchor"></span>
           <div class="cta-zone">
             <a id="discordLink" class="cta-btn" target="_blank" rel="noopener noreferrer" aria-label="Join Discord Server"></a>
@@ -129,7 +128,6 @@
     const fb = (params.get('fb') || params.get('facebook') || '').trim();
     const isValidUrl = (u) => /^https?:\/\/\S+/i.test(u);
 
-    // Optional sheet fallbacks if a row has empty links
     const FALLBACK_DISCORD = '';
     const FALLBACK_FB = '';
 
@@ -152,7 +150,7 @@
     else fbEl.addEventListener('click', (e) => { e.preventDefault(); alert('Facebook link is missing (?fb=...).'); });
 
     let gliding = true, rafId = null;
-    const glideSpeed = 2.4;
+    const glideSpeed = 4.0; // Faster scroll for the 3-part framed stack
     const glideBtn = document.getElementById('glideBtn');
     const updateBtn = () => { glideBtn.textContent = gliding ? 'Pause' : 'Auto-Scroll'; };
     const stopGlide = () => { gliding = false; updateBtn(); if (rafId) cancelAnimationFrame(rafId); };
@@ -171,7 +169,7 @@
       document.getElementById('links-anchor').scrollIntoView({ behavior: 'smooth', block: 'center' });
     });
     ['wheel', 'touchstart'].forEach((ev) => window.addEventListener(ev, stopGlide, { passive: true }));
-    window.addEventListener('load', () => { updateBtn(); setTimeout(() => { if (gliding) rafId = requestAnimationFrame(step); }, 1200); });
+    window.addEventListener('load', () => { updateBtn(); setTimeout(() => { if (gliding) rafId = requestAnimationFrame(step); }, 1000); });
   </script>
 </body>
 </html>
