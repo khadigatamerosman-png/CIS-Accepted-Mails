@@ -14,7 +14,7 @@
       margin: 0;
       padding: 0;
       font-family: 'Montserrat', sans-serif;
-      background-color: #022f2d !important;
+      background-color: #012220 !important;
       color: #fff1e6 !important;
       overflow-x: hidden;
     }
@@ -30,6 +30,7 @@
 
     .poster-col {
       width: 100%;
+      padding-bottom: 90px;
     }
     @media (min-width: 769px) {
       .poster-col {
@@ -41,17 +42,17 @@
       position: relative;
       width: 100%;
       line-height: 0;
-      background-color: #022f2d !important;
+      background-color: #012220 !important;
       isolation: isolate;
     }
 
-    /* Subtle overlap instead of dark gradient bands */
+    /* Deeper overlap so seams disappear more naturally */
     .part-mid {
-      margin-top: -22px;
+      margin-top: -38px;
       z-index: 2;
     }
     .part-bot {
-      margin-top: -22px;
+      margin-top: -42px;
       z-index: 3;
     }
 
@@ -64,21 +65,21 @@
       -webkit-touch-callout: none;
     }
 
-    /* Soft feathering on seams so the 3 parts melt into one tall poster */
+    /* Wider, softer feathering across all three segments */
     .part-top .poster-img {
-      -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 92%, rgba(0,0,0,0) 100%);
-      mask-image: linear-gradient(to bottom, #000 0%, #000 92%, rgba(0,0,0,0) 100%);
-      filter: contrast(1.02) saturate(0.92) brightness(0.95) !important;
+      -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 84%, rgba(0,0,0,0) 100%);
+      mask-image: linear-gradient(to bottom, #000 0%, #000 84%, rgba(0,0,0,0) 100%);
+      filter: contrast(1.04) saturate(0.90) brightness(0.92) !important;
     }
     .part-mid .poster-img {
-      -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,0) 0%, #000 8%, #000 92%, rgba(0,0,0,0) 100%);
-      mask-image: linear-gradient(to bottom, rgba(0,0,0,0) 0%, #000 8%, #000 92%, rgba(0,0,0,0) 100%);
-      filter: contrast(1.04) saturate(0.86) brightness(0.90) !important;
+      -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,0) 0%, #000 15%, #000 84%, rgba(0,0,0,0) 100%);
+      mask-image: linear-gradient(to bottom, rgba(0,0,0,0) 0%, #000 15%, #000 84%, rgba(0,0,0,0) 100%);
+      filter: contrast(1.08) saturate(0.78) brightness(0.81) !important;
     }
     .part-bot .poster-img {
-      -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,0) 0%, #000 8%, #000 100%);
-      mask-image: linear-gradient(to bottom, rgba(0,0,0,0) 0%, #000 8%, #000 100%);
-      filter: contrast(1.05) saturate(0.84) brightness(0.88) !important;
+      -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,0) 0%, #000 16%, #000 100%);
+      mask-image: linear-gradient(to bottom, rgba(0,0,0,0) 0%, #000 16%, #000 100%);
+      filter: contrast(1.09) saturate(0.76) brightness(0.80) !important;
     }
 
     .name-chip {
@@ -100,12 +101,12 @@
     }
 
     .glide-btn {
-      position: fixed; bottom: 14px; right: 14px; z-index: 40;
-      font-size: 0.75rem; font-weight: 700;
+      position: fixed; bottom: 72px; right: 14px; z-index: 40;
+      font-size: 0.73rem; font-weight: 700;
       color: #fff0a4 !important;
       background-color: rgba(2, 47, 45, 0.94) !important;
       border: 1px solid #fff0a4 !important;
-      border-radius: 999px; padding: 7px 13px; cursor: pointer;
+      border-radius: 999px; padding: 6px 12px; cursor: pointer;
       touch-action: manipulation;
     }
 
