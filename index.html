@@ -15,7 +15,7 @@
       padding: 0;
       font-family: 'Montserrat', sans-serif;
       background-color: #012220 !important;
-      color: #fff1e6 !important;
+      color: #e8dac6 !important;
       overflow-x: hidden;
     }
 
@@ -36,7 +36,7 @@
       .poster-col { max-width: 560px; }
     }
 
-    /* Part 1: Fixed header */
+    /* Part 1: clean static header without harsh filters */
     .part-top {
       position: relative;
       width: 100%;
@@ -52,7 +52,7 @@
       -webkit-touch-callout: none;
     }
 
-    /* Part 2: Mid background + Typewriter + WHAT YOU WILL GAIN */
+    /* Part 2: Mid background + Typewriter + Dark Aged Parchment Gain Card */
     .part-mid-wrap {
       position: relative;
       width: 100%;
@@ -66,103 +66,106 @@
       height: 100%;
       object-fit: cover;
       object-position: center;
-      filter: contrast(1.04) saturate(0.86) brightness(0.68);
+      filter: brightness(0.62) saturate(0.78);
       pointer-events: none;
       z-index: 0;
     }
     .part-mid-overlay {
       position: relative;
       z-index: 2;
-      padding: 26px 14px 28px;
+      padding: 22px 14px 26px;
       background: linear-gradient(
         to bottom,
-        #012220 0%,
-        rgba(1, 34, 32, 0.45) 14%,
-        rgba(1, 34, 32, 0.58) 55%,
-        rgba(1, 34, 32, 0.85) 100%
+        rgba(1, 34, 32, 0.88) 0%,
+        rgba(1, 34, 32, 0.55) 18%,
+        rgba(1, 34, 32, 0.68) 65%,
+        rgba(1, 34, 32, 0.9) 100%
       );
     }
 
     .type-box {
-      background: rgba(5, 76, 70, 0.86);
-      border: 1.5px solid rgba(255, 240, 164, 0.85);
-      border-radius: 18px;
+      background: linear-gradient(180deg, rgba(24, 46, 43, 0.92), rgba(11, 29, 27, 0.95));
+      border: 1px solid rgba(196, 171, 114, 0.65);
+      border-radius: 16px;
       padding: 18px 16px;
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.4);
     }
     .type-text {
       margin: 0;
-      min-height: 5.8em;
+      min-height: 5.4em;
       text-align: center;
-      font-size: 0.96rem;
+      font-size: 0.94rem;
       line-height: 1.65;
       font-weight: 600;
-      color: #fff1e6 !important;
+      color: #e6d7c1 !important;
     }
     .type-cursor {
       display: inline-block;
       width: 2px;
-      height: 1.05em;
-      background: #fff0a4;
+      height: 1em;
+      background: #d8be7c;
       margin-left: 3px;
       vertical-align: -2px;
-      animation: blink 0.8s infinite;
+      animation: blink 0.85s infinite;
     }
     @keyframes blink { 50% { opacity: 0; } }
 
-    /* Hidden until scroll reveal */
     .reveal-box {
       opacity: 0;
-      transform: translateY(24px) scale(0.98);
-      transition: opacity 0.6s ease, transform 0.6s ease;
+      transform: translateY(22px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
     }
     .reveal-box.is-visible {
       opacity: 1;
-      transform: translateY(0) scale(1);
+      transform: translateY(0);
     }
 
+    /* Dark aged beige (no bright cream) */
     .gain-card {
       margin-top: 18px;
-      background: rgba(255, 241, 230, 0.92);
-      color: #012220 !important;
-      border-radius: 18px;
-      padding: 18px 15px;
-      border: 2px solid #fff0a4;
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.32);
+      background: linear-gradient(165deg, #b89f78 0%, #9b825d 52%, #7d6647 100%);
+      color: #172320 !important;
+      border-radius: 16px;
+      padding: 18px 14px;
+      border: 1.5px solid #d4b97c;
+      box-shadow: inset 0 0 0 1px rgba(23, 35, 32, 0.25), 0 12px 26px rgba(0, 0, 0, 0.42);
     }
     .gain-title {
-      margin: 0 0 14px;
+      margin: 0 0 13px;
       text-align: center;
-      font-size: 1.06rem;
+      font-size: 1.02rem;
       font-weight: 800;
-      letter-spacing: 0.04em;
-      color: #022f2d !important;
+      letter-spacing: 0.05em;
+      color: #14221f !important;
     }
     .gain-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 11px;
+      gap: 10px;
     }
     .gain-item {
-      background: rgba(2, 47, 45, 0.08);
+      background: rgba(15, 33, 31, 0.16);
+      border: 1px solid rgba(20, 34, 31, 0.25);
       border-radius: 12px;
       padding: 11px 10px;
-      font-size: 0.82rem;
+      font-size: 0.81rem;
       font-weight: 700;
       line-height: 1.35;
-      color: #022f2d !important;
+      color: #14221f !important;
     }
-    .gain-item span {
+    .gain-icon {
+      width: 22px;
+      height: 22px;
       display: block;
-      font-size: 1.15rem;
-      margin-bottom: 4px;
+      margin-bottom: 6px;
+      color: #1b312d;
     }
 
-    /* Part 3: Bot background merged under Part 2 + First Steps + Glowing CTAs */
+    /* Part 3: Merged lower background + Aged Timber First Steps + Glowing CTAs */
     .part-bot-wrap {
       position: relative;
       width: 100%;
-      margin-top: -10px;
+      margin-top: -12px;
       background-color: #012220;
       isolation: isolate;
     }
@@ -173,59 +176,75 @@
       height: 100%;
       object-fit: cover;
       object-position: center;
-      filter: contrast(1.06) saturate(0.82) brightness(0.64);
-      -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 12%, #000 100%);
-      mask-image: linear-gradient(to bottom, transparent 0%, #000 12%, #000 100%);
+      filter: brightness(0.56) saturate(0.75);
+      -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 14%, #000 100%);
+      mask-image: linear-gradient(to bottom, transparent 0%, #000 14%, #000 100%);
       pointer-events: none;
       z-index: 0;
     }
     .part-bot-overlay {
       position: relative;
       z-index: 2;
-      padding: 20px 14px 42px;
+      padding: 18px 14px 36px;
       background: linear-gradient(
         to bottom,
-        rgba(1, 34, 32, 0.82) 0%,
-        rgba(1, 34, 32, 0.55) 45%,
-        rgba(1, 34, 32, 0.78) 100%
+        rgba(1, 34, 32, 0.86) 0%,
+        rgba(1, 34, 32, 0.62) 55%,
+        rgba(1, 34, 32, 0.85) 100%
       );
     }
 
     .steps-panel {
-      background: rgba(5, 76, 70, 0.88);
-      border: 1.5px solid rgba(255, 240, 164, 0.7);
-      border-radius: 20px;
+      background: linear-gradient(180deg, rgba(24, 48, 45, 0.92), rgba(12, 27, 25, 0.95));
+      border: 1.5px solid rgba(196, 171, 114, 0.62);
+      border-radius: 18px;
       padding: 18px 14px;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.42);
     }
     .steps-heading {
       margin: 0 0 14px;
       text-align: center;
-      font-size: 1.05rem;
+      font-size: 1.02rem;
       font-weight: 800;
       letter-spacing: 0.04em;
-      color: #fff0a4 !important;
+      color: #dec483 !important;
     }
+
+    /* Old wood planks */
     .step-box {
       display: flex;
       align-items: center;
       gap: 12px;
-      background: rgba(1, 34, 32, 0.82);
-      border: 1px solid rgba(255, 240, 164, 0.7);
-      border-radius: 14px;
+      background:
+        repeating-linear-gradient(
+          90deg,
+          rgba(255, 255, 255, 0.02) 0px,
+          rgba(255, 255, 255, 0.02) 10px,
+          rgba(0, 0, 0, 0.08) 10px,
+          rgba(0, 0, 0, 0.08) 18px
+        ),
+        linear-gradient(180deg, #4b3826 0%, #332519 100%);
+      border: 1px solid rgba(199, 168, 110, 0.68);
+      border-radius: 13px;
       padding: 13px 14px;
       margin-bottom: 11px;
+      box-shadow: inset 0 1px 0 rgba(255, 232, 185, 0.14), 0 6px 14px rgba(0, 0, 0, 0.32);
     }
     .step-box:last-child { margin-bottom: 0; }
-    .step-icon { font-size: 1.45rem; flex: 0 0 auto; }
-    .step-title { font-size: 0.93rem; font-weight: 800; color: #fff1e6 !important; }
-    .step-desc { font-size: 0.8rem; color: rgba(255, 241, 230, 0.88) !important; margin-top: 2px; }
+    .step-icon {
+      width: 28px;
+      height: 28px;
+      flex: 0 0 auto;
+      color: #e4c988;
+    }
+    .step-title { font-size: 0.92rem; font-weight: 800; color: #efe0c8 !important; }
+    .step-desc { font-size: 0.79rem; color: rgba(239, 224, 200, 0.82) !important; margin-top: 2px; }
 
     .cta-stack {
       margin-top: 20px;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 11px;
     }
     .cta-row {
       display: grid;
@@ -242,16 +261,16 @@
       gap: 7px;
       min-height: 54px;
       padding: 13px 12px;
-      border-radius: 14px;
+      border-radius: 13px;
       text-decoration: none;
       text-align: center;
       font-weight: 800;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       letter-spacing: 0.02em;
-      color: #fff0a4 !important;
-      background: linear-gradient(135deg, #5b502d 0%, #054c46 100%);
-      border: 1.5px solid #fff0a4 !important;
-      animation: pulseGlow 2.3s ease-in-out infinite;
+      color: #f3dc9e !important;
+      background: linear-gradient(135deg, #5a4626 0%, #163d39 100%);
+      border: 1.5px solid #d9be7b !important;
+      animation: pulseGlow 2.4s ease-in-out infinite;
     }
     .glow-btn::after {
       content: "";
@@ -260,49 +279,49 @@
       left: -130%;
       width: 70%;
       height: 100%;
-      background: linear-gradient(90deg, transparent, rgba(255, 240, 164, 0.58), transparent);
+      background: linear-gradient(90deg, transparent, rgba(243, 220, 158, 0.45), transparent);
       transform: skewX(-22deg);
-      animation: shimmerSweep 2.8s infinite;
+      animation: shimmerSweep 3s infinite;
     }
     @keyframes shimmerSweep {
-      0%, 58% { left: -130%; }
+      0%, 60% { left: -130%; }
       100% { left: 170%; }
     }
     @keyframes pulseGlow {
-      0%, 100% { box-shadow: 0 0 14px rgba(255, 240, 164, 0.35); }
-      50% { box-shadow: 0 0 28px rgba(255, 240, 164, 0.82); }
+      0%, 100% { box-shadow: 0 0 12px rgba(217, 190, 123, 0.28); }
+      50% { box-shadow: 0 0 26px rgba(217, 190, 123, 0.72); }
     }
 
     .footer-note {
-      margin-top: 22px;
+      margin-top: 20px;
       text-align: center;
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       line-height: 1.6;
-      color: rgba(255, 241, 230, 0.82) !important;
+      color: rgba(239, 224, 200, 0.76) !important;
     }
 
     .name-chip {
       position: fixed; top: 12px; left: 12px; z-index: 40;
-      background-color: rgba(91, 80, 45, 0.95) !important;
-      border: 1px solid #fff0a4 !important;
-      color: #fff0a4 !important;
+      background-color: rgba(66, 52, 29, 0.95) !important;
+      border: 1px solid #d9be7b !important;
+      color: #f3dc9e !important;
       padding: 6px 13px; border-radius: 999px;
       font-size: 0.76rem; font-weight: 700; display: none;
     }
     .jump-btn {
       position: fixed; top: 12px; right: 12px; z-index: 40;
       font-size: 0.76rem; font-weight: 700; text-decoration: none;
-      color: #fff0a4 !important;
-      background-color: rgba(2, 47, 45, 0.92) !important;
-      border: 1px solid #fff0a4 !important;
+      color: #f3dc9e !important;
+      background-color: rgba(11, 37, 35, 0.92) !important;
+      border: 1px solid #d9be7b !important;
       border-radius: 999px; padding: 7px 13px;
     }
     .glide-btn {
       position: fixed; bottom: 16px; right: 14px; z-index: 40;
       font-size: 0.73rem; font-weight: 700;
-      color: #fff0a4 !important;
-      background-color: rgba(2, 47, 45, 0.94) !important;
-      border: 1px solid #fff0a4 !important;
+      color: #f3dc9e !important;
+      background-color: rgba(11, 37, 35, 0.94) !important;
+      border: 1px solid #d9be7b !important;
       border-radius: 999px; padding: 6px 12px; cursor: pointer;
       touch-action: manipulation;
     }
@@ -318,12 +337,12 @@
   <main class="container-fluid p-0">
     <div class="row g-0 justify-content-center">
       <div class="col-12 poster-col">
-        <!-- Part 1: Static header -->
+        <!-- Part 1 -->
         <section class="part-top">
           <img src="./part1_top.jpg" alt="CIS Season XI Welcome" class="poster-img" draggable="false" />
         </section>
 
-        <!-- Part 2: Typewriter + WHAT YOU WILL GAIN -->
+        <!-- Part 2 -->
         <section class="part-mid-wrap" id="midStage">
           <img src="./part2_mid.jpg" alt="" aria-hidden="true" class="part-mid-bg" />
           <div class="part-mid-overlay">
@@ -334,32 +353,58 @@
             <div class="gain-card reveal-box" id="gainCard">
               <h2 class="gain-title">WHAT YOU WILL GAIN</h2>
               <div class="gain-grid">
-                <div class="gain-item"><span>💡</span>Learn New Things &amp; Innovation</div>
-                <div class="gain-item"><span>⚙️</span>Technical Skill Mastery</div>
-                <div class="gain-item"><span>💬</span>Soft Skills &amp; Communication</div>
-                <div class="gain-item"><span>🤝</span>Real Team Collaboration &amp; Projects</div>
+                <div class="gain-item">
+                  <svg class="gain-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.7.5 1 1.2 1 2h6c0-.8.3-1.5 1-2A7 7 0 0 0 12 2z" />
+                  </svg>
+                  Learn New Things &amp; Innovation
+                </div>
+                <div class="gain-item">
+                  <svg class="gain-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="3" />
+                    <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+                  </svg>
+                  Technical Skill Mastery
+                </div>
+                <div class="gain-item">
+                  <svg class="gain-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+                  </svg>
+                  Soft Skills &amp; Communication
+                </div>
+                <div class="gain-item">
+                  <svg class="gain-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm13 10v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" />
+                  </svg>
+                  Real Team Collaboration &amp; Projects
+                </div>
               </div>
             </div>
           </div>
         </section>
 
-        <!-- Part 3: FIRST STEPS + Glowing CTAs -->
+        <!-- Part 3 -->
         <section class="part-bot-wrap">
           <img src="./part3_bot.jpg" alt="" aria-hidden="true" class="part-bot-bg" />
           <div class="part-bot-overlay">
             <div class="steps-panel">
               <h2 class="steps-heading">FIRST STEPS TO GET READY</h2>
 
-              <div class="step-box reveal-box" style="transition-delay: 0.06s;">
-                <div class="step-icon">🧠</div>
+              <div class="step-box reveal-box" style="transition-delay: 0.08s;">
+                <svg class="step-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M12 4a6 6 0 0 0-6 6c0 2.2 1.2 3.8 2.4 5 .7.7 1.1 1.6 1.1 2.5h5c0-.9.4-1.8 1.1-2.5 1.2-1.2 2.4-2.8 2.4-5a6 6 0 0 0-6-6z" />
+                  <path d="M9.5 21h5" />
+                </svg>
                 <div>
                   <div class="step-title">Prepare Your Mindset</div>
                   <div class="step-desc">Gear up for upcoming training &amp; challenges.</div>
                 </div>
               </div>
 
-              <div class="step-box reveal-box" style="transition-delay: 0.24s;">
-                <div class="step-icon">👥</div>
+              <div class="step-box reveal-box" style="transition-delay: 0.25s;">
+                <svg class="step-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm14 10v-2a4 4 0 0 0-3-3.87" />
+                </svg>
                 <div>
                   <div class="step-title">Connect with Your Track</div>
                   <div class="step-desc">Meet your mentors &amp; fellow recruits.</div>
@@ -367,7 +412,10 @@
               </div>
 
               <div class="step-box reveal-box" style="transition-delay: 0.42s;">
-                <div class="step-icon">📅</div>
+                <svg class="step-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="3" y="4" width="18" height="18" rx="2" />
+                  <path d="M16 2v4M8 2v4M3 10h18" />
+                </svg>
                 <div>
                   <div class="step-title">Join the Launch Event</div>
                   <div class="step-desc">Be ready for the grand kickoff briefing.</div>
@@ -430,6 +478,21 @@
       'Community'
     );
 
+    // Auto-scroll with wait/pause while typewriter finishes
+    let gliding = true, waitingForType = false, rafId = null, lastTime = 0;
+    const fastGlideSpeed = 165;
+    const slowGlideSpeed = 55;
+    const glideBtn = document.getElementById('glideBtn');
+    const updateBtn = () => { glideBtn.textContent = gliding ? 'Pause' : 'Auto-Scroll'; };
+    const stopGlide = () => {
+      gliding = false; lastTime = 0; updateBtn();
+      if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
+    };
+    const startGlide = () => {
+      gliding = true; lastTime = 0; updateBtn();
+      rafId = requestAnimationFrame(step);
+    };
+
     // Typewriter on Part 2
     const message =
       "Congratulations, future innovator! You have successfully passed the trials and officially become part of the CIS family. Follow the flight below to discover what awaits you inside the forest...";
@@ -439,6 +502,8 @@
     function startTypewriter() {
       if (typedStarted) return;
       typedStarted = true;
+      waitingForType = true;
+
       let i = 0;
       const cursor = document.createElement('span');
       cursor.className = 'type-cursor';
@@ -450,11 +515,14 @@
           i += 1;
         } else {
           clearInterval(timer);
+          setTimeout(() => {
+            waitingForType = false;
+            if (gliding && !rafId) rafId = requestAnimationFrame(step);
+          }, 900);
         }
-      }, 26);
+      }, 36);
     }
 
-    // Sequential reveal on scroll
     const observer = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
@@ -483,7 +551,7 @@
       resize();
       window.addEventListener('resize', resize, { passive: true });
 
-      const colors = ['#fff0a4', '#ffd166', '#4ecdc4', '#a8e6cf', '#ffffff'];
+      const colors = ['#d9be7b', '#b89f78', '#4ecdc4', '#a8e6cf', '#efe0c8'];
       const count = window.innerWidth < 600 ? 140 : 210;
       const originX = window.innerWidth * 0.5;
       const originY = window.innerHeight * 0.26;
@@ -533,30 +601,28 @@
       requestAnimationFrame(frame);
     }
 
-    // Auto-scroll
-    let gliding = true, rafId = null, lastTime = 0;
-    const glideSpeedPxPerSec = 175;
-    const glideBtn = document.getElementById('glideBtn');
-    const updateBtn = () => { glideBtn.textContent = gliding ? 'Pause' : 'Auto-Scroll'; };
-    const stopGlide = () => {
-      gliding = false; lastTime = 0; updateBtn();
-      if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
-    };
-    const startGlide = () => {
-      gliding = true; lastTime = 0; updateBtn();
-      rafId = requestAnimationFrame(step);
-    };
     function step(now) {
+      rafId = null;
       if (!gliding) return;
       if (!lastTime) lastTime = now;
       const dt = Math.min((now - lastTime) / 1000, 0.05);
       lastTime = now;
+
+      const midRect = document.getElementById('midStage').getBoundingClientRect();
+      const inTypeZone = midRect.top < window.innerHeight * 0.55 && midRect.bottom > window.innerHeight * 0.35;
+      const speed = waitingForType ? 0 : (inTypeZone ? slowGlideSpeed : fastGlideSpeed);
+
       const maxY = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
-      const nextY = Math.min(maxY, window.scrollY + glideSpeedPxPerSec * dt);
+      const nextY = Math.min(maxY, window.scrollY + speed * dt);
       window.scrollTo({ top: nextY, behavior: 'instant' });
-      if (nextY < maxY - 1) rafId = requestAnimationFrame(step);
-      else stopGlide();
+
+      if (nextY < maxY - 1) {
+        rafId = requestAnimationFrame(step);
+      } else {
+        stopGlide();
+      }
     }
+
     glideBtn.addEventListener('click', () => (gliding ? stopGlide() : startGlide()));
     document.getElementById('jumpBtn').addEventListener('click', (e) => {
       e.preventDefault(); stopGlide();
@@ -566,7 +632,7 @@
     window.addEventListener('load', () => {
       launchConfetti();
       updateBtn();
-      setTimeout(() => { if (gliding) rafId = requestAnimationFrame(step); }, 750);
+      setTimeout(() => { if (gliding) rafId = requestAnimationFrame(step); }, 650);
     });
   </script>
 </body>
