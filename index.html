@@ -36,7 +36,7 @@
       .poster-col { max-width: 560px; }
     }
 
-    /* Part 1: clean static header without harsh filters */
+    /* Part 1: clean static header */
     .part-top {
       position: relative;
       width: 100%;
@@ -52,7 +52,7 @@
       -webkit-touch-callout: none;
     }
 
-    /* Part 2: Mid background + Typewriter + Dark Aged Parchment Gain Card */
+    /* Part 2: Mid background + Typewriter + Aged Parchment Gain Card */
     .part-mid-wrap {
       position: relative;
       width: 100%;
@@ -120,7 +120,6 @@
       transform: translateY(0);
     }
 
-    /* Dark aged beige (no bright cream) */
     .gain-card {
       margin-top: 18px;
       background: linear-gradient(165deg, #b89f78 0%, #9b825d 52%, #7d6647 100%);
@@ -161,7 +160,7 @@
       color: #1b312d;
     }
 
-    /* Part 3: Merged lower background + Aged Timber First Steps + Glowing CTAs */
+    /* Part 3: Merged lower background + Robot-sign weathered wood First Steps + Glowing CTAs */
     .part-bot-wrap {
       position: relative;
       width: 100%;
@@ -210,35 +209,29 @@
       color: #dec483 !important;
     }
 
-    /* Old wood planks */
+    /* Weathered olive-slate wood matching the robot's sign */
     .step-box {
       display: flex;
       align-items: center;
       gap: 12px;
       background:
-        repeating-linear-gradient(
-          90deg,
-          rgba(255, 255, 255, 0.02) 0px,
-          rgba(255, 255, 255, 0.02) 10px,
-          rgba(0, 0, 0, 0.08) 10px,
-          rgba(0, 0, 0, 0.08) 18px
-        ),
-        linear-gradient(180deg, #4b3826 0%, #332519 100%);
-      border: 1px solid rgba(199, 168, 110, 0.68);
-      border-radius: 13px;
+        radial-gradient(ellipse at 20% 20%, rgba(164, 172, 148, 0.14), transparent 65%),
+        linear-gradient(180deg, #5c614f 0%, #44493b 52%, #31352a 100%);
+      border: 1px solid rgba(173, 177, 152, 0.52);
+      border-radius: 12px;
       padding: 13px 14px;
       margin-bottom: 11px;
-      box-shadow: inset 0 1px 0 rgba(255, 232, 185, 0.14), 0 6px 14px rgba(0, 0, 0, 0.32);
+      box-shadow: inset 0 1px 0 rgba(226, 229, 212, 0.16), inset 0 -2px 4px rgba(0, 0, 0, 0.28), 0 6px 14px rgba(0, 0, 0, 0.34);
     }
     .step-box:last-child { margin-bottom: 0; }
     .step-icon {
       width: 28px;
       height: 28px;
       flex: 0 0 auto;
-      color: #e4c988;
+      color: #dce0cc;
     }
-    .step-title { font-size: 0.92rem; font-weight: 800; color: #efe0c8 !important; }
-    .step-desc { font-size: 0.79rem; color: rgba(239, 224, 200, 0.82) !important; margin-top: 2px; }
+    .step-title { font-size: 0.92rem; font-weight: 800; color: #ece9dc !important; }
+    .step-desc { font-size: 0.79rem; color: rgba(236, 233, 220, 0.8) !important; margin-top: 2px; }
 
     .cta-stack {
       margin-top: 20px;
@@ -268,7 +261,7 @@
       font-size: 0.8rem;
       letter-spacing: 0.02em;
       color: #f3dc9e !important;
-      background: linear-gradient(135deg, #5a4626 0%, #163d39 100%);
+      background: linear-gradient(135deg, #555947 0%, #163d39 100%);
       border: 1.5px solid #d9be7b !important;
       animation: pulseGlow 2.4s ease-in-out infinite;
     }
@@ -302,7 +295,7 @@
 
     .name-chip {
       position: fixed; top: 12px; left: 12px; z-index: 40;
-      background-color: rgba(66, 52, 29, 0.95) !important;
+      background-color: rgba(68, 73, 59, 0.95) !important;
       border: 1px solid #d9be7b !important;
       color: #f3dc9e !important;
       padding: 6px 13px; border-radius: 999px;
@@ -346,7 +339,7 @@
         <section class="part-mid-wrap" id="midStage">
           <img src="./part2_mid.jpg" alt="" aria-hidden="true" class="part-mid-bg" />
           <div class="part-mid-overlay">
-            <div class="type-box">
+            <div class="type-box" id="typeBox">
               <p class="type-text" id="typewriterText"></p>
             </div>
 
@@ -478,10 +471,9 @@
       'Community'
     );
 
-    // Auto-scroll with wait/pause while typewriter finishes
-    let gliding = true, waitingForType = false, rafId = null, lastTime = 0;
-    const fastGlideSpeed = 165;
-    const slowGlideSpeed = 55;
+    // Auto-scroll: glide past top, wait until typewriter finishes, then resume
+    let gliding = true, waitingForType = false, typeFinished = false, rafId = null, lastTime = 0;
+    const fastGlideSpeed = 190;
     const glideBtn = document.getElementById('glideBtn');
     const updateBtn = () => { glideBtn.textContent = gliding ? 'Pause' : 'Auto-Scroll'; };
     const stopGlide = () => {
@@ -490,7 +482,7 @@
     };
     const startGlide = () => {
       gliding = true; lastTime = 0; updateBtn();
-      rafId = requestAnimationFrame(step);
+      if (!waitingForType) rafId = requestAnimationFrame(step);
     };
 
     // Typewriter on Part 2
@@ -515,25 +507,34 @@
           i += 1;
         } else {
           clearInterval(timer);
+          typeFinished = true;
           setTimeout(() => {
             waitingForType = false;
+            lastTime = 0;
             if (gliding && !rafId) rafId = requestAnimationFrame(step);
-          }, 900);
+          }, 950);
         }
-      }, 36);
+      }, 34);
     }
+
+    const typeObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting && !typedStarted) {
+          startTypewriter();
+          typeObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.75 });
+    typeObserver.observe(document.getElementById('typeBox'));
 
     const observer = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
-          if (entry.target.id === 'midStage') startTypewriter();
           entry.target.classList.add('is-visible');
           observer.unobserve(entry.target);
         }
       });
     }, { threshold: 0.14 });
-
-    observer.observe(document.getElementById('midStage'));
     document.querySelectorAll('.reveal-box').forEach((el) => observer.observe(el));
 
     // Confetti on load
@@ -608,12 +609,13 @@
       const dt = Math.min((now - lastTime) / 1000, 0.05);
       lastTime = now;
 
-      const midRect = document.getElementById('midStage').getBoundingClientRect();
-      const inTypeZone = midRect.top < window.innerHeight * 0.55 && midRect.bottom > window.innerHeight * 0.35;
-      const speed = waitingForType ? 0 : (inTypeZone ? slowGlideSpeed : fastGlideSpeed);
+      if (waitingForType && !typeFinished) {
+        rafId = requestAnimationFrame(step);
+        return;
+      }
 
       const maxY = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
-      const nextY = Math.min(maxY, window.scrollY + speed * dt);
+      const nextY = Math.min(maxY, window.scrollY + fastGlideSpeed * dt);
       window.scrollTo({ top: nextY, behavior: 'instant' });
 
       if (nextY < maxY - 1) {
