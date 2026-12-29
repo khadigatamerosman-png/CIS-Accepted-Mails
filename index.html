@@ -52,7 +52,7 @@
       -webkit-touch-callout: none;
     }
 
-    /* Part 2: Mid background + Typewriter + Aged Parchment Gain Card */
+    /* Part 2: Mid background + Typewriter + Logo-tone Gain Card */
     .part-mid-wrap {
       position: relative;
       width: 100%;
@@ -84,11 +84,11 @@
     }
 
     .type-box {
-      background: linear-gradient(180deg, rgba(24, 46, 43, 0.92), rgba(11, 29, 27, 0.95));
-      border: 1px solid rgba(196, 171, 114, 0.65);
+      background: linear-gradient(180deg, rgba(6, 63, 60, 0.92), rgba(2, 34, 32, 0.96));
+      border: 1.5px solid rgba(212, 194, 163, 0.75);
       border-radius: 16px;
       padding: 18px 16px;
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.4);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.38);
     }
     .type-text {
       margin: 0;
@@ -97,13 +97,13 @@
       font-size: 0.94rem;
       line-height: 1.65;
       font-weight: 600;
-      color: #e6d7c1 !important;
+      color: #e8dcc8 !important;
     }
     .type-cursor {
       display: inline-block;
       width: 2px;
       height: 1em;
-      background: #d8be7c;
+      background: #d4c2a3;
       margin-left: 3px;
       vertical-align: -2px;
       animation: blink 0.85s infinite;
@@ -120,14 +120,15 @@
       transform: translateY(0);
     }
 
+    /* Logo stone-beige palette */
     .gain-card {
       margin-top: 18px;
-      background: linear-gradient(165deg, #b89f78 0%, #9b825d 52%, #7d6647 100%);
-      color: #172320 !important;
+      background: linear-gradient(165deg, #d4c2a3 0%, #b8a382 55%, #968162 100%);
+      color: #062a28 !important;
       border-radius: 16px;
       padding: 18px 14px;
-      border: 1.5px solid #d4b97c;
-      box-shadow: inset 0 0 0 1px rgba(23, 35, 32, 0.25), 0 12px 26px rgba(0, 0, 0, 0.42);
+      border: 1.5px solid #e6d7bd;
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.4);
     }
     .gain-title {
       margin: 0 0 13px;
@@ -135,7 +136,7 @@
       font-size: 1.02rem;
       font-weight: 800;
       letter-spacing: 0.05em;
-      color: #14221f !important;
+      color: #052523 !important;
     }
     .gain-grid {
       display: grid;
@@ -143,24 +144,24 @@
       gap: 10px;
     }
     .gain-item {
-      background: rgba(15, 33, 31, 0.16);
-      border: 1px solid rgba(20, 34, 31, 0.25);
+      background: rgba(2, 34, 32, 0.12);
+      border: 1px solid rgba(2, 34, 32, 0.24);
       border-radius: 12px;
       padding: 11px 10px;
       font-size: 0.81rem;
       font-weight: 700;
       line-height: 1.35;
-      color: #14221f !important;
+      color: #052523 !important;
     }
     .gain-icon {
       width: 22px;
       height: 22px;
       display: block;
       margin-bottom: 6px;
-      color: #1b312d;
+      color: #083b38;
     }
 
-    /* Part 3: Merged lower background + Robot-sign weathered wood First Steps + Glowing CTAs */
+    /* Part 3: Merged lower background + Logo-tone steps + Glowing CTAs */
     .part-bot-wrap {
       position: relative;
       width: 100%;
@@ -194,8 +195,8 @@
     }
 
     .steps-panel {
-      background: linear-gradient(180deg, rgba(24, 48, 45, 0.92), rgba(12, 27, 25, 0.95));
-      border: 1.5px solid rgba(196, 171, 114, 0.62);
+      background: linear-gradient(180deg, rgba(6, 56, 53, 0.92), rgba(2, 34, 32, 0.96));
+      border: 1.5px solid rgba(212, 194, 163, 0.72);
       border-radius: 18px;
       padding: 18px 14px;
       box-shadow: 0 12px 28px rgba(0, 0, 0, 0.42);
@@ -206,32 +207,29 @@
       font-size: 1.02rem;
       font-weight: 800;
       letter-spacing: 0.04em;
-      color: #dec483 !important;
+      color: #d4c2a3 !important;
     }
 
-    /* Weathered olive-slate wood matching the robot's sign */
     .step-box {
       display: flex;
       align-items: center;
       gap: 12px;
-      background:
-        radial-gradient(ellipse at 20% 20%, rgba(164, 172, 148, 0.14), transparent 65%),
-        linear-gradient(180deg, #5c614f 0%, #44493b 52%, #31352a 100%);
-      border: 1px solid rgba(173, 177, 152, 0.52);
+      background: linear-gradient(160deg, #cbb797 0%, #a99373 100%);
+      border: 1px solid #e3d4b8;
       border-radius: 12px;
       padding: 13px 14px;
       margin-bottom: 11px;
-      box-shadow: inset 0 1px 0 rgba(226, 229, 212, 0.16), inset 0 -2px 4px rgba(0, 0, 0, 0.28), 0 6px 14px rgba(0, 0, 0, 0.34);
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.3);
     }
     .step-box:last-child { margin-bottom: 0; }
     .step-icon {
       width: 28px;
       height: 28px;
       flex: 0 0 auto;
-      color: #dce0cc;
+      color: #063532;
     }
-    .step-title { font-size: 0.92rem; font-weight: 800; color: #ece9dc !important; }
-    .step-desc { font-size: 0.79rem; color: rgba(236, 233, 220, 0.8) !important; margin-top: 2px; }
+    .step-title { font-size: 0.92rem; font-weight: 800; color: #052523 !important; }
+    .step-desc { font-size: 0.79rem; color: rgba(5, 37, 35, 0.85) !important; margin-top: 2px; }
 
     .cta-stack {
       margin-top: 20px;
@@ -260,9 +258,9 @@
       font-weight: 800;
       font-size: 0.8rem;
       letter-spacing: 0.02em;
-      color: #f3dc9e !important;
-      background: linear-gradient(135deg, #555947 0%, #163d39 100%);
-      border: 1.5px solid #d9be7b !important;
+      color: #fff1d6 !important;
+      background: linear-gradient(135deg, #8f795a 0%, #074c47 100%);
+      border: 1.5px solid #e3d4b8 !important;
       animation: pulseGlow 2.4s ease-in-out infinite;
     }
     .glow-btn::after {
@@ -272,17 +270,17 @@
       left: -130%;
       width: 70%;
       height: 100%;
-      background: linear-gradient(90deg, transparent, rgba(243, 220, 158, 0.45), transparent);
+      background: linear-gradient(90deg, transparent, rgba(255, 241, 214, 0.52), transparent);
       transform: skewX(-22deg);
-      animation: shimmerSweep 3s infinite;
+      animation: shimmerSweep 2.9s infinite;
     }
     @keyframes shimmerSweep {
       0%, 60% { left: -130%; }
       100% { left: 170%; }
     }
     @keyframes pulseGlow {
-      0%, 100% { box-shadow: 0 0 12px rgba(217, 190, 123, 0.28); }
-      50% { box-shadow: 0 0 26px rgba(217, 190, 123, 0.72); }
+      0%, 100% { box-shadow: 0 0 12px rgba(212, 194, 163, 0.32); }
+      50% { box-shadow: 0 0 26px rgba(212, 194, 163, 0.78); }
     }
 
     .footer-note {
@@ -290,31 +288,31 @@
       text-align: center;
       font-size: 0.74rem;
       line-height: 1.6;
-      color: rgba(239, 224, 200, 0.76) !important;
+      color: rgba(232, 220, 200, 0.78) !important;
     }
 
     .name-chip {
       position: fixed; top: 12px; left: 12px; z-index: 40;
-      background-color: rgba(68, 73, 59, 0.95) !important;
-      border: 1px solid #d9be7b !important;
-      color: #f3dc9e !important;
+      background-color: rgba(7, 76, 71, 0.95) !important;
+      border: 1px solid #d4c2a3 !important;
+      color: #fff1d6 !important;
       padding: 6px 13px; border-radius: 999px;
       font-size: 0.76rem; font-weight: 700; display: none;
     }
     .jump-btn {
       position: fixed; top: 12px; right: 12px; z-index: 40;
       font-size: 0.76rem; font-weight: 700; text-decoration: none;
-      color: #f3dc9e !important;
-      background-color: rgba(11, 37, 35, 0.92) !important;
-      border: 1px solid #d9be7b !important;
+      color: #fff1d6 !important;
+      background-color: rgba(2, 34, 32, 0.92) !important;
+      border: 1px solid #d4c2a3 !important;
       border-radius: 999px; padding: 7px 13px;
     }
     .glide-btn {
       position: fixed; bottom: 16px; right: 14px; z-index: 40;
       font-size: 0.73rem; font-weight: 700;
-      color: #f3dc9e !important;
-      background-color: rgba(11, 37, 35, 0.94) !important;
-      border: 1px solid #d9be7b !important;
+      color: #fff1d6 !important;
+      background-color: rgba(2, 34, 32, 0.94) !important;
+      border: 1px solid #d4c2a3 !important;
       border-radius: 999px; padding: 6px 12px; cursor: pointer;
       touch-action: manipulation;
     }
@@ -471,9 +469,9 @@
       'Community'
     );
 
-    // Auto-scroll: glide past top, wait until typewriter finishes, then resume
+    // Auto-scroll: pass top images, wait at lower typewriter box until finished, then continue
     let gliding = true, waitingForType = false, typeFinished = false, rafId = null, lastTime = 0;
-    const fastGlideSpeed = 190;
+    const fastGlideSpeed = 195;
     const glideBtn = document.getElementById('glideBtn');
     const updateBtn = () => { glideBtn.textContent = gliding ? 'Pause' : 'Auto-Scroll'; };
     const stopGlide = () => {
@@ -485,7 +483,6 @@
       if (!waitingForType) rafId = requestAnimationFrame(step);
     };
 
-    // Typewriter on Part 2
     const message =
       "Congratulations, future innovator! You have successfully passed the trials and officially become part of the CIS family. Follow the flight below to discover what awaits you inside the forest...";
     const typeEl = document.getElementById('typewriterText');
@@ -517,6 +514,7 @@
       }, 34);
     }
 
+    // Trigger only when the typewriter box reaches the lower-middle of the viewport
     const typeObserver = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
         if (entry.isIntersecting && !typedStarted) {
@@ -524,7 +522,7 @@
           typeObserver.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.75 });
+    }, { rootMargin: '-28% 0px -22% 0px', threshold: 0.4 });
     typeObserver.observe(document.getElementById('typeBox'));
 
     const observer = new IntersectionObserver((entries) => {
@@ -552,7 +550,7 @@
       resize();
       window.addEventListener('resize', resize, { passive: true });
 
-      const colors = ['#d9be7b', '#b89f78', '#4ecdc4', '#a8e6cf', '#efe0c8'];
+      const colors = ['#d4c2a3', '#b8a382', '#4ecdc4', '#a8e6cf', '#fff1d6'];
       const count = window.innerWidth < 600 ? 140 : 210;
       const originX = window.innerWidth * 0.5;
       const originY = window.innerHeight * 0.26;
