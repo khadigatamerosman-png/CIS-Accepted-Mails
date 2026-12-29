@@ -36,7 +36,7 @@
       .poster-col { max-width: 560px; }
     }
 
-    /* Part 1: static header */
+    /* Part 1: Fixed header */
     .part-top {
       position: relative;
       width: 100%;
@@ -52,76 +52,160 @@
       -webkit-touch-callout: none;
     }
 
-    /* Merged lower backgrounds (part2_mid.jpg + part3_bot.jpg) */
-    .merged-lower {
+    /* Part 2: Mid background + Typewriter + WHAT YOU WILL GAIN */
+    .part-mid-wrap {
       position: relative;
       width: 100%;
       background-color: #012220;
       isolation: isolate;
     }
-    .bg-stack {
+    .part-mid-bg {
       position: absolute;
       inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      filter: contrast(1.04) saturate(0.86) brightness(0.68);
+      pointer-events: none;
       z-index: 0;
-      display: flex;
-      flex-direction: column;
-      pointer-events: none;
     }
-    .bg-part-mid {
-      width: 100%;
-      height: 52%;
-      object-fit: cover;
-      object-position: center;
-      filter: contrast(1.04) saturate(0.86) brightness(0.72);
-    }
-    .bg-part-bot {
-      width: 100%;
-      height: 48%;
-      margin-top: -12px;
-      object-fit: cover;
-      object-position: center;
-      filter: contrast(1.06) saturate(0.82) brightness(0.66);
-      -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 14%, #000 100%);
-      mask-image: linear-gradient(to bottom, transparent 0%, #000 14%, #000 100%);
-    }
-    .bg-vignette {
-      position: absolute;
-      inset: 0;
-      z-index: 1;
-      pointer-events: none;
+    .part-mid-overlay {
+      position: relative;
+      z-index: 2;
+      padding: 26px 14px 28px;
       background: linear-gradient(
         to bottom,
         #012220 0%,
-        rgba(1, 34, 32, 0.42) 10%,
-        rgba(1, 34, 32, 0.58) 50%,
-        rgba(1, 34, 32, 0.72) 88%,
-        #012220 100%
+        rgba(1, 34, 32, 0.45) 14%,
+        rgba(1, 34, 32, 0.58) 55%,
+        rgba(1, 34, 32, 0.85) 100%
       );
     }
 
-    /* Programmatic UI layer */
-    .lower-ui {
+    .type-box {
+      background: rgba(5, 76, 70, 0.86);
+      border: 1.5px solid rgba(255, 240, 164, 0.85);
+      border-radius: 18px;
+      padding: 18px 16px;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
+    }
+    .type-text {
+      margin: 0;
+      min-height: 5.8em;
+      text-align: center;
+      font-size: 0.96rem;
+      line-height: 1.65;
+      font-weight: 600;
+      color: #fff1e6 !important;
+    }
+    .type-cursor {
+      display: inline-block;
+      width: 2px;
+      height: 1.05em;
+      background: #fff0a4;
+      margin-left: 3px;
+      vertical-align: -2px;
+      animation: blink 0.8s infinite;
+    }
+    @keyframes blink { 50% { opacity: 0; } }
+
+    /* Hidden until scroll reveal */
+    .reveal-box {
+      opacity: 0;
+      transform: translateY(24px) scale(0.98);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .reveal-box.is-visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .gain-card {
+      margin-top: 18px;
+      background: rgba(255, 241, 230, 0.92);
+      color: #012220 !important;
+      border-radius: 18px;
+      padding: 18px 15px;
+      border: 2px solid #fff0a4;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.32);
+    }
+    .gain-title {
+      margin: 0 0 14px;
+      text-align: center;
+      font-size: 1.06rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: #022f2d !important;
+    }
+    .gain-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 11px;
+    }
+    .gain-item {
+      background: rgba(2, 47, 45, 0.08);
+      border-radius: 12px;
+      padding: 11px 10px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      line-height: 1.35;
+      color: #022f2d !important;
+    }
+    .gain-item span {
+      display: block;
+      font-size: 1.15rem;
+      margin-bottom: 4px;
+    }
+
+    /* Part 3: Bot background merged under Part 2 + First Steps + Glowing CTAs */
+    .part-bot-wrap {
+      position: relative;
+      width: 100%;
+      margin-top: -10px;
+      background-color: #012220;
+      isolation: isolate;
+    }
+    .part-bot-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      filter: contrast(1.06) saturate(0.82) brightness(0.64);
+      -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 12%, #000 100%);
+      mask-image: linear-gradient(to bottom, transparent 0%, #000 12%, #000 100%);
+      pointer-events: none;
+      z-index: 0;
+    }
+    .part-bot-overlay {
       position: relative;
       z-index: 2;
-      padding: 28px 14px 44px;
+      padding: 20px 14px 42px;
+      background: linear-gradient(
+        to bottom,
+        rgba(1, 34, 32, 0.82) 0%,
+        rgba(1, 34, 32, 0.55) 45%,
+        rgba(1, 34, 32, 0.78) 100%
+      );
     }
 
     .steps-panel {
       background: rgba(5, 76, 70, 0.88);
-      border: 1.5px solid rgba(255, 240, 164, 0.65);
+      border: 1.5px solid rgba(255, 240, 164, 0.7);
       border-radius: 20px;
-      padding: 20px 14px;
+      padding: 18px 14px;
       box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
     }
     .steps-heading {
-      margin: 0 0 15px;
+      margin: 0 0 14px;
       text-align: center;
       font-size: 1.05rem;
       font-weight: 800;
       letter-spacing: 0.04em;
       color: #fff0a4 !important;
     }
-
     .step-box {
       display: flex;
       align-items: center;
@@ -131,33 +215,14 @@
       border-radius: 14px;
       padding: 13px 14px;
       margin-bottom: 11px;
-      opacity: 0;
-      transform: translateY(20px);
-      transition: opacity 0.55s ease, transform 0.55s ease;
     }
     .step-box:last-child { margin-bottom: 0; }
-    .step-box.is-visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-    .step-icon {
-      font-size: 1.45rem;
-      flex: 0 0 auto;
-    }
-    .step-title {
-      font-size: 0.93rem;
-      font-weight: 800;
-      color: #fff1e6 !important;
-    }
-    .step-desc {
-      font-size: 0.8rem;
-      color: rgba(255, 241, 230, 0.88) !important;
-      margin-top: 2px;
-    }
+    .step-icon { font-size: 1.45rem; flex: 0 0 auto; }
+    .step-title { font-size: 0.93rem; font-weight: 800; color: #fff1e6 !important; }
+    .step-desc { font-size: 0.8rem; color: rgba(255, 241, 230, 0.88) !important; margin-top: 2px; }
 
-    /* Buttons rendered & positioned by code */
     .cta-stack {
-      margin-top: 22px;
+      margin-top: 20px;
       display: flex;
       flex-direction: column;
       gap: 12px;
@@ -175,7 +240,7 @@
       align-items: center;
       justify-content: center;
       gap: 7px;
-      min-height: 52px;
+      min-height: 54px;
       padding: 13px 12px;
       border-radius: 14px;
       text-decoration: none;
@@ -186,14 +251,7 @@
       color: #fff0a4 !important;
       background: linear-gradient(135deg, #5b502d 0%, #054c46 100%);
       border: 1.5px solid #fff0a4 !important;
-      opacity: 0;
-      transform: translateY(18px);
-      transition: opacity 0.55s ease, transform 0.55s ease, box-shadow 0.25s ease;
-      animation: pulseGlow 2.4s ease-in-out infinite;
-    }
-    .glow-btn.is-visible {
-      opacity: 1;
-      transform: translateY(0);
+      animation: pulseGlow 2.3s ease-in-out infinite;
     }
     .glow-btn::after {
       content: "";
@@ -202,28 +260,25 @@
       left: -130%;
       width: 70%;
       height: 100%;
-      background: linear-gradient(90deg, transparent, rgba(255, 240, 164, 0.55), transparent);
+      background: linear-gradient(90deg, transparent, rgba(255, 240, 164, 0.58), transparent);
       transform: skewX(-22deg);
-      animation: shimmerSweep 2.9s infinite;
+      animation: shimmerSweep 2.8s infinite;
     }
     @keyframes shimmerSweep {
       0%, 58% { left: -130%; }
       100% { left: 170%; }
     }
     @keyframes pulseGlow {
-      0%, 100% { box-shadow: 0 0 14px rgba(255, 240, 164, 0.32); }
-      50% { box-shadow: 0 0 28px rgba(255, 240, 164, 0.78); }
-    }
-    .glow-btn:hover {
-      box-shadow: 0 0 32px rgba(255, 240, 164, 0.92);
+      0%, 100% { box-shadow: 0 0 14px rgba(255, 240, 164, 0.35); }
+      50% { box-shadow: 0 0 28px rgba(255, 240, 164, 0.82); }
     }
 
     .footer-note {
-      margin-top: 24px;
+      margin-top: 22px;
       text-align: center;
       font-size: 0.75rem;
       line-height: 1.6;
-      color: rgba(255, 241, 230, 0.78) !important;
+      color: rgba(255, 241, 230, 0.82) !important;
     }
 
     .name-chip {
@@ -263,24 +318,39 @@
   <main class="container-fluid p-0">
     <div class="row g-0 justify-content-center">
       <div class="col-12 poster-col">
-        <!-- Fixed header -->
+        <!-- Part 1: Static header -->
         <section class="part-top">
           <img src="./part1_top.jpg" alt="CIS Season XI Welcome" class="poster-img" draggable="false" />
         </section>
 
-        <!-- Merged lower backgrounds + programmatic step boxes & glowing CTAs -->
-        <section class="merged-lower">
-          <div class="bg-stack" aria-hidden="true">
-            <img src="./part2_mid.jpg" alt="" class="bg-part-mid" />
-            <img src="./part3_bot.jpg" alt="" class="bg-part-bot" />
-          </div>
-          <div class="bg-vignette" aria-hidden="true"></div>
+        <!-- Part 2: Typewriter + WHAT YOU WILL GAIN -->
+        <section class="part-mid-wrap" id="midStage">
+          <img src="./part2_mid.jpg" alt="" aria-hidden="true" class="part-mid-bg" />
+          <div class="part-mid-overlay">
+            <div class="type-box">
+              <p class="type-text" id="typewriterText"></p>
+            </div>
 
-          <div class="lower-ui">
+            <div class="gain-card reveal-box" id="gainCard">
+              <h2 class="gain-title">WHAT YOU WILL GAIN</h2>
+              <div class="gain-grid">
+                <div class="gain-item"><span>💡</span>Learn New Things &amp; Innovation</div>
+                <div class="gain-item"><span>⚙️</span>Technical Skill Mastery</div>
+                <div class="gain-item"><span>💬</span>Soft Skills &amp; Communication</div>
+                <div class="gain-item"><span>🤝</span>Real Team Collaboration &amp; Projects</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Part 3: FIRST STEPS + Glowing CTAs -->
+        <section class="part-bot-wrap">
+          <img src="./part3_bot.jpg" alt="" aria-hidden="true" class="part-bot-bg" />
+          <div class="part-bot-overlay">
             <div class="steps-panel">
               <h2 class="steps-heading">FIRST STEPS TO GET READY</h2>
 
-              <div class="step-box reveal-target" style="transition-delay: 0.06s;">
+              <div class="step-box reveal-box" style="transition-delay: 0.06s;">
                 <div class="step-icon">🧠</div>
                 <div>
                   <div class="step-title">Prepare Your Mindset</div>
@@ -288,7 +358,7 @@
                 </div>
               </div>
 
-              <div class="step-box reveal-target" style="transition-delay: 0.24s;">
+              <div class="step-box reveal-box" style="transition-delay: 0.24s;">
                 <div class="step-icon">👥</div>
                 <div>
                   <div class="step-title">Connect with Your Track</div>
@@ -296,7 +366,7 @@
                 </div>
               </div>
 
-              <div class="step-box reveal-target" style="transition-delay: 0.42s;">
+              <div class="step-box reveal-box" style="transition-delay: 0.42s;">
                 <div class="step-icon">📅</div>
                 <div>
                   <div class="step-title">Join the Launch Event</div>
@@ -306,14 +376,14 @@
             </div>
 
             <div class="cta-stack" id="links-anchor">
-              <a id="communityLink" class="glow-btn reveal-target" style="transition-delay: 0.52s;" target="_blank" rel="noopener noreferrer">
+              <a id="communityLink" class="glow-btn reveal-box" style="transition-delay: 0.52s;" target="_blank" rel="noopener noreferrer">
                 ENTER THE CIS COMMUNITY →
               </a>
               <div class="cta-row">
-                <a id="discordLink" class="glow-btn reveal-target" style="transition-delay: 0.64s;" target="_blank" rel="noopener noreferrer">
+                <a id="discordLink" class="glow-btn reveal-box" style="transition-delay: 0.64s;" target="_blank" rel="noopener noreferrer">
                   JOIN DISCORD SERVER
                 </a>
-                <a id="facebookLink" class="glow-btn reveal-target" style="transition-delay: 0.76s;" target="_blank" rel="noopener noreferrer">
+                <a id="facebookLink" class="glow-btn reveal-box" style="transition-delay: 0.76s;" target="_blank" rel="noopener noreferrer">
                   JOIN FACEBOOK GROUP
                 </a>
               </div>
@@ -360,26 +430,51 @@
       'Community'
     );
 
-    // Sequential reveal while scrolling
+    // Typewriter on Part 2
+    const message =
+      "Congratulations, future innovator! You have successfully passed the trials and officially become part of the CIS family. Follow the flight below to discover what awaits you inside the forest...";
+    const typeEl = document.getElementById('typewriterText');
+    let typedStarted = false;
+
+    function startTypewriter() {
+      if (typedStarted) return;
+      typedStarted = true;
+      let i = 0;
+      const cursor = document.createElement('span');
+      cursor.className = 'type-cursor';
+      typeEl.appendChild(cursor);
+
+      const timer = setInterval(() => {
+        if (i < message.length) {
+          cursor.insertAdjacentText('beforebegin', message[i]);
+          i += 1;
+        } else {
+          clearInterval(timer);
+        }
+      }, 26);
+    }
+
+    // Sequential reveal on scroll
     const observer = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
+          if (entry.target.id === 'midStage') startTypewriter();
           entry.target.classList.add('is-visible');
           observer.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.15 });
+    }, { threshold: 0.14 });
 
-    document.querySelectorAll('.reveal-target').forEach((el) => observer.observe(el));
+    observer.observe(document.getElementById('midStage'));
+    document.querySelectorAll('.reveal-box').forEach((el) => observer.observe(el));
 
-    // Confetti burst on load
+    // Confetti on load
     function launchConfetti() {
       if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
       const canvas = document.getElementById('confettiCanvas');
       if (!canvas) return;
       const ctx = canvas.getContext('2d');
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
-
       const resize = () => {
         canvas.width = window.innerWidth * dpr;
         canvas.height = window.innerHeight * dpr;
@@ -392,7 +487,6 @@
       const count = window.innerWidth < 600 ? 140 : 210;
       const originX = window.innerWidth * 0.5;
       const originY = window.innerHeight * 0.26;
-
       const particles = Array.from({ length: count }, () => {
         const angle = -Math.PI / 2 + (Math.random() - 0.5) * 2.1;
         const speed = 5.5 + Math.random() * 11.5;
@@ -415,19 +509,16 @@
       function frame() {
         ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
         let alive = 0;
-
         for (const p of particles) {
           p.life += 1;
           if (p.life > p.maxLife) continue;
           alive += 1;
-
           p.vx *= 0.985;
           p.vy = p.vy * 0.985 + 0.24;
           p.x += p.vx;
           p.y += p.vy;
           p.rot += p.vRot;
           p.alpha = Math.max(0, 1 - p.life / p.maxLife);
-
           ctx.save();
           ctx.globalAlpha = p.alpha;
           ctx.translate(p.x, p.y);
@@ -436,7 +527,6 @@
           ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
           ctx.restore();
         }
-
         if (alive > 0) requestAnimationFrame(frame);
         else { window.removeEventListener('resize', resize); canvas.remove(); }
       }
@@ -456,21 +546,17 @@
       gliding = true; lastTime = 0; updateBtn();
       rafId = requestAnimationFrame(step);
     };
-
     function step(now) {
       if (!gliding) return;
       if (!lastTime) lastTime = now;
       const dt = Math.min((now - lastTime) / 1000, 0.05);
       lastTime = now;
-
       const maxY = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
       const nextY = Math.min(maxY, window.scrollY + glideSpeedPxPerSec * dt);
       window.scrollTo({ top: nextY, behavior: 'instant' });
-
       if (nextY < maxY - 1) rafId = requestAnimationFrame(step);
       else stopGlide();
     }
-
     glideBtn.addEventListener('click', () => (gliding ? stopGlide() : startGlide()));
     document.getElementById('jumpBtn').addEventListener('click', (e) => {
       e.preventDefault(); stopGlide();
